@@ -1,5 +1,6 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs');
+const path=require('node:path');
 const assert=require('node:assert/strict');
 
 (async()=>{
@@ -10,21 +11,33 @@ const assert=require('node:assert/strict');
   const context=await browser.newContext({viewport:{width:1440,height:1000}});
   const page=await context.newPage();
   const library=await (await context.request.get(base+'/api/teacher/library')).json();
-  assert.equal(library.length,10);
+  const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../static/library/index.json'),'utf8'));
+  const expectedIds=manifest.map(item=>item.id);
+  assert.equal(new Set(expectedIds).size,expectedIds.length,'Manifest IDs must be unique');
+  assert.deepEqual(library.map(item=>item.id),expectedIds,'API must serve every manifest entry in order');
+  const count=manifest.length;
+  async function waitForCards(){
+   await page.waitForFunction(ids=>{
+    const actual=Array.from(document.querySelectorAll('[data-classic]'),el=>el.dataset.classic);
+    const empty=document.querySelector('#games .empty');
+    return JSON.stringify(actual)===JSON.stringify(ids)&&(ids.length>0||Boolean(empty));
+   },expectedIds);
+  }
   assert.deepEqual(await (await context.request.get(base+'/api/teacher/games')).json(),[],'Own creations must start empty');
   await page.goto(base+'/teacher?view=games');
-  await page.locator('[data-classic]').first().waitFor();
+  await waitForCards();
   await page.locator('[data-library=classic]').click();
-  assert.equal(await page.locator('[data-classic]').count(),10);
+  await waitForCards();
+  assert.equal(await page.locator('[data-classic]').count(),count);
   await page.screenshot({path:'test-results/library-classics.png',fullPage:true});
   await page.locator('[data-library=new]').click();
-  await page.getByRole('heading',{name:'这里还没有游戏记录'}).waitFor();
+  await page.getByRole('heading',{name:'���ﻹû����Ϸ��¼'}).waitFor();
   assert.equal(await page.locator('[data-classic]').count(),0);
   await page.locator('[data-library=all]').click();
-  await page.locator('[data-classic]').first().waitFor();
-  assert.equal(await page.locator('[data-classic]').count(),10);
-  await page.reload();await page.locator('[data-classic]').first().waitFor();
-  assert.equal(await page.locator('[data-classic]').count(),10);
+  await waitForCards();
+  assert.equal(await page.locator('[data-classic]').count(),count);
+  await page.reload();await waitForCards();
+  assert.equal(await page.locator('[data-classic]').count(),count);
   for(const item of library){
    const game=await context.newPage();const errors=[],failed=[],external=[];
    game.on('pageerror',e=>errors.push(e.message));
@@ -37,7 +50,7 @@ const assert=require('node:assert/strict');
    });
    await game.goto(base+item.play_url,{waitUntil:'networkidle'});
    for(const frame of game.frames()){
-    const start=frame.getByRole('button',{name:/^(开始游戏|开始试玩|开始挑战|开始整理|开始)$/});
+    const start=frame.getByRole('button',{name:/^(��ʼ��Ϸ|��ʼ����|��ʼ��ս|��ʼ����|��ʼ)$/});
     if(await start.count()&&await start.first().isVisible())await start.first().click();
    }
    await game.waitForLoadState('networkidle');
@@ -48,7 +61,7 @@ const assert=require('node:assert/strict');
    results.push({title:item.title,loaded:true,errors:0,failedResources:0,externalRequests:0});
    await game.close();
   }
-  const report={status:'PASS',classics:10,ownCreations:0,checks:['filters','refresh','all entries load','no script errors','no missing resources','no external assets'],games:results,scope:'Load/start checks, not replaying all historical completion tests'};
+  const report={status:'PASS',classics:count,ownCreations:0,checks:['manifest/API/UI IDs match','filters','refresh','all entries load','no script errors','no missing resources','no external assets'],games:results,scope:'Load/start checks, not replaying all historical completion tests'};
   fs.writeFileSync('test-results/library-check.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
