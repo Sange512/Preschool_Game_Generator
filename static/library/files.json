@@ -1,18 +1,18 @@
 [
   {
     "path": "static/library/garden/index.html",
-    "bytes": 2438,
-    "sha256": "22bfe489fc2ab71cdce8a4b7574750222bc957930708012cd9ed60d9822b86fb"
+    "bytes": 2437,
+    "sha256": "1e0964ae3c45ba1e98efe17315fd865ea597ba4a7fd37ef2bfe382cf8971bb78"
   },
   {
     "path": "static/library/garden/style.css",
-    "bytes": 10899,
-    "sha256": "ae886e0bde976afdd6911ecf2124d4cf8a496ffbc34ba94c68a2fd325286af15"
+    "bytes": 10896,
+    "sha256": "7f2388e4b8c8a216497cefdcb05e56f34c0507ae26d494cc6af9d20d03bed899"
   },
   {
     "path": "static/library/garden/garden3d.js",
-    "bytes": 29559,
-    "sha256": "5bda5a5262ecc487575e9eb79a283422831b746f3468bf89d7571fa3ed69d8e0"
+    "bytes": 29490,
+    "sha256": "d45d58bc7388da99a8f24e8d46422f09fff21af8eed1f378c633d01e8bdef536"
   },
   {
     "path": "static/library/garden/models/gardener.glb",
@@ -31,13 +31,13 @@
   },
   {
     "path": "static/library/garden/vendor/BufferGeometryUtils.js",
-    "bytes": 31782,
-    "sha256": "63d0e4d79843d3e9238be0c617f8816b5331d4147a57b2ecd3a4638dbaccb27e"
+    "bytes": 31781,
+    "sha256": "53d8fe1d2bf5a58549ea45077c14996bc8675f2c2fa9e2cdc6547ccb66be953c"
   },
   {
     "path": "static/library/garden/vendor/GLTFLoader.js",
-    "bytes": 110280,
-    "sha256": "a421e1e1c24f84b565a521c5517c9111582585294f9fb9de659bad3bd9f641c6"
+    "bytes": 110279,
+    "sha256": "3886ccf0d932a3ff465534ccfab8dcfb51e667f9453b5c6a72a784c038143b85"
   },
   {
     "path": "static/library/garden/vendor/THREE-LICENSE.txt",
@@ -56,13 +56,13 @@
   },
   {
     "path": "static/library/handwashing/wash-game.js",
-    "bytes": 9150,
-    "sha256": "22901d0ed567c7d576a7320907797a63aef8236b08583899594de3bffccc3688"
+    "bytes": 9081,
+    "sha256": "cb4edfc057b6962d8e0d817fe422863a79c398851e4c3803936eafcfb512bb0c"
   },
   {
     "path": "static/library/handwashing/hand-asset.js",
-    "bytes": 5313,
-    "sha256": "2f5122519566c9d4daf6faefc221867dae5cde3365deb20ca0e8e5c2383da315"
+    "bytes": 5285,
+    "sha256": "9add5240f1a83b92b51e3db539650144387771b7dbcb28e0c53c8e2396f6aba9"
   },
   {
     "path": "static/library/handwashing/spatial-kit.js",
@@ -81,43 +81,43 @@
   },
   {
     "path": "static/library/crossing/红绿灯过马路.html",
-    "bytes": 21171,
-    "sha256": "21b2528887095c9056b591365f1b545fe8f251b756b339a4598bc0a280c23538"
+    "bytes": 21031,
+    "sha256": "f395ca6f77bf2dd2750fa1bca8ce10043fbeeafc01bed636bc134a8cfacb559a"
   },
   {
     "path": "static/library/platformer/平台跳跃.html",
-    "bytes": 21536,
-    "sha256": "de45a8795fd1d1a1ea629f93883b93ccc628d29c5b1e28016e00e478435fa1da"
+    "bytes": 21396,
+    "sha256": "b464a0c28a50cc24d462281bd4473da1ed43206427886868688e1c53643cd5bc"
   },
   {
     "path": "static/library/fruit/draft.html",
-    "bytes": 1335905,
-    "sha256": "e75631f2cfb1fae5a5aa498ac0dc05085303525e85f3380d6e6178dde48267a9"
+    "bytes": 1335356,
+    "sha256": "c7c1b81659fba37c916d0f2d70e3a0025790f3b5975e7d39327257b5a590f7cb"
   },
   {
     "path": "static/library/washing/draft.html",
-    "bytes": 1337721,
-    "sha256": "fcc4235fd24b29c4cece4c57bf0ca842f9a6e847ff019184e2ca78ffe4d80e4e"
+    "bytes": 1337154,
+    "sha256": "488bdb5e26b283b7b0faec5b75e44f76ccd29a92310fd42d01b3c5811f54eb7a"
   },
   {
     "path": "static/library/puppy/game.html",
-    "bytes": 1485,
-    "sha256": "5ad7de11bbdf2b3f29897c878744176ec413cf3bfe9e7f928ab9019c37533238"
+    "bytes": 1462,
+    "sha256": "c29a57c6585eb7ff114c4b95ec90e7cae3c76ee305792b428514a99022f41319"
   },
   {
     "path": "static/library/puppy/scene-data.js",
-    "bytes": 5717,
-    "sha256": "c67124967040d41b9b245279c469605b2e7dc7d55916e3afb580dd5938f795ad"
+    "bytes": 5520,
+    "sha256": "21597cd45b241640eecd1910c84ec22115feaceffcfbb603dad6a7fd3899d8cf"
   },
   {
     "path": "static/library/puppy/spatial-runtime.js",
-    "bytes": 12722,
-    "sha256": "5b00fe762d4026a99c6d6b60afcfab64b637ef0bc0dca85c4b49a51cdba651bc"
+    "bytes": 12422,
+    "sha256": "11c51ac5e973655eb8818641f29a247c70848dba7e5b88ccb956f1de20ca3e3c"
   },
   {
     "path": "static/library/puppy/three-loader.js",
-    "bytes": 1524021,
-    "sha256": "ea75682332ba2ea151bde91b200ebda48ae98ce8226924761b1b6ec33a6d1156"
+    "bytes": 1463346,
+    "sha256": "7afaf41f8eaf0baea96f9c9d8b1654a1ee4b845066f4ca37745ef0358f013291"
   },
   {
     "path": "static/library/puppy/THREE-LICENSE.txt",
@@ -146,23 +146,23 @@
   },
   {
     "path": "static/library/brushes/game.html",
-    "bytes": 1485,
-    "sha256": "5ad7de11bbdf2b3f29897c878744176ec413cf3bfe9e7f928ab9019c37533238"
+    "bytes": 1462,
+    "sha256": "c29a57c6585eb7ff114c4b95ec90e7cae3c76ee305792b428514a99022f41319"
   },
   {
     "path": "static/library/brushes/scene-data.js",
-    "bytes": 4700,
-    "sha256": "4a6a5383165b4bbacb93b531d1d1afbc9d1e110c3599a83bc5f649602d3b4e5e"
+    "bytes": 4525,
+    "sha256": "d613003a2a65312b9ee62f0d6c1984e28e6500790e9421bc9160619f96077d33"
   },
   {
     "path": "static/library/brushes/spatial-runtime.js",
-    "bytes": 12722,
-    "sha256": "5b00fe762d4026a99c6d6b60afcfab64b637ef0bc0dca85c4b49a51cdba651bc"
+    "bytes": 12422,
+    "sha256": "11c51ac5e973655eb8818641f29a247c70848dba7e5b88ccb956f1de20ca3e3c"
   },
   {
     "path": "static/library/brushes/three-loader.js",
-    "bytes": 1524021,
-    "sha256": "ea75682332ba2ea151bde91b200ebda48ae98ce8226924761b1b6ec33a6d1156"
+    "bytes": 1463346,
+    "sha256": "7afaf41f8eaf0baea96f9c9d8b1654a1ee4b845066f4ca37745ef0358f013291"
   },
   {
     "path": "static/library/brushes/THREE-LICENSE.txt",
@@ -201,12 +201,12 @@
   },
   {
     "path": "static/library/picnic/draft.html",
-    "bytes": 1324222,
-    "sha256": "6266658c29b7e7a8c06bdec3fac273eaf31f32818d584077b494c823fd90b14d"
+    "bytes": 1323962,
+    "sha256": "d95889177fd3f814627d15309f63dcc6eccb6cdfa4687d89745eb32b1127a88e"
   },
   {
     "path": "static/library/ordering/draft.html",
-    "bytes": 26158,
-    "sha256": "c0a39891dca14735bc9e1c6eec1371a574121cc80e7d755f29e70d586ce96572"
+    "bytes": 25527,
+    "sha256": "9bd8568f57a1bfe6c9050230e0f6fa00a49aba7622bbfabe45ee9208fa3ca8d3"
   }
 ]
