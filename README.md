@@ -30,11 +30,11 @@
 
 ### 1. 获取项目
 
-将下面的地址和目录替换为实际仓库信息：
+在终端执行以下命令获取项目：
 
 ```powershell
-git clone 你的仓库地址
-cd 仓库目录
+git clone https://github.com/Sange512/Preschool_Game_Generator.git
+cd Preschool_Game_Generator
 ```
 
 ### 2. 安装依赖
