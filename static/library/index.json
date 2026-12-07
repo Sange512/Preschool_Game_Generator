@@ -24,6 +24,18 @@
     "play_url": "/library/handwashing/index.html"
   },
   {
+    "title": "小手洗洗乐 · 配音版",
+    "age": "4—6岁 · 建议教师陪伴",
+    "description": "在原版洗手示范上加了全程语音：每一步做什么、洗完哪只手、接下来该洗哪里，都会说出来。",
+    "controls": "鼠标选工具，在小手上按住或来回拖动；右上角可以开关声音、重听上一句。",
+    "origin": "基于 handwashing 的人工改写版本",
+    "scope": "玩法与判定沿用原版 handwashing，只新增语音层，不代表生成器能自动产出配音。",
+    "id": "classic-handwashing-voice",
+    "slug": "handwashing-voice",
+    "entry": "index.html",
+    "play_url": "/library/handwashing-voice/index.html"
+  },
+  {
     "title": "小熊送书过马路",
     "age": "5—6岁 · 建议教师陪伴",
     "description": "和小熊一起等信号、观察左右与车辆状态，经过安全岛，再到达对面。",

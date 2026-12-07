@@ -1,0 +1,186 @@
+{
+ "voice": {
+  "provider": "edge-tts",
+  "name": "zh-CN-XiaoyiNeural",
+  "rate": "-8%",
+  "pitch": "+12Hz",
+  "note": "女声、偏活泼。集体教学可换 zh-CN-XiaoxiaoNeural；3-4岁可把 rate 调到 -15%。"
+ },
+ "clips": {
+  "intro_welcome": {
+   "file": "audio/intro_welcome.mp3",
+   "text": "小朋友，吃点心以前，先把小手洗一洗。",
+   "seconds": 4.82
+  },
+  "step_wet": {
+   "file": "audio/step_wet.mp3",
+   "text": "先用水把小手淋湿，按住水流别松开。",
+   "seconds": 4.66
+  },
+  "wet_done": {
+   "file": "audio/wet_done.mp3",
+   "text": "小手湿啦！松开手，我们抹肥皂。",
+   "seconds": 4.42
+  },
+  "step_soap": {
+   "file": "audio/step_soap.mp3",
+   "text": "点一点肥皂，两只手都要抹到。",
+   "seconds": 3.77
+  },
+  "soap_done": {
+   "file": "audio/soap_done.mp3",
+   "text": "肥皂抹好啦！选搓一搓，一处一处来。",
+   "seconds": 5.06
+  },
+  "step_rub": {
+   "file": "audio/step_rub.mp3",
+   "text": "在手上来回动一动，轻轻搓。",
+   "seconds": 3.53
+  },
+  "rub_start": {
+   "file": "audio/rub_start.mp3",
+   "text": "在这里来回搓一搓。",
+   "seconds": 2.64
+  },
+  "rub_left_palm": {
+   "file": "audio/rub_left_palm.mp3",
+   "text": "左手的手心搓干净啦，接下来换右手。",
+   "seconds": 4.42
+  },
+  "rub_left_back": {
+   "file": "audio/rub_left_back.mp3",
+   "text": "左手的手背搓干净啦，接下来换右手。",
+   "seconds": 4.37
+  },
+  "rub_left_gaps": {
+   "file": "audio/rub_left_gaps.mp3",
+   "text": "左手的手指缝搓干净啦，接下来换右手。",
+   "seconds": 4.7
+  },
+  "rub_right_palm": {
+   "file": "audio/rub_right_palm.mp3",
+   "text": "右手的手心搓干净啦，接下来换左手。",
+   "seconds": 4.46
+  },
+  "rub_right_back": {
+   "file": "audio/rub_right_back.mp3",
+   "text": "右手的手背搓干净啦，接下来换左手。",
+   "seconds": 4.39
+  },
+  "rub_right_gaps": {
+   "file": "audio/rub_right_gaps.mp3",
+   "text": "右手的手指缝搓干净啦，接下来换左手。",
+   "seconds": 4.8
+  },
+  "face_palm_to_back": {
+   "file": "audio/face_palm_to_back.mp3",
+   "text": "两只手的手心都干净啦，接下来搓搓手背吧。",
+   "seconds": 4.92
+  },
+  "face_palm_to_gaps": {
+   "file": "audio/face_palm_to_gaps.mp3",
+   "text": "两只手的手心都干净啦，接下来搓搓手指缝吧。",
+   "seconds": 5.16
+  },
+  "face_back_to_palm": {
+   "file": "audio/face_back_to_palm.mp3",
+   "text": "两只手的手背都干净啦，接下来搓搓手心吧。",
+   "seconds": 4.85
+  },
+  "face_back_to_gaps": {
+   "file": "audio/face_back_to_gaps.mp3",
+   "text": "两只手的手背都干净啦，接下来搓搓手指缝吧。",
+   "seconds": 5.14
+  },
+  "face_gaps_to_palm": {
+   "file": "audio/face_gaps_to_palm.mp3",
+   "text": "两只手的手指缝都干净啦，接下来搓搓手心吧。",
+   "seconds": 5.28
+  },
+  "face_gaps_to_back": {
+   "file": "audio/face_gaps_to_back.mp3",
+   "text": "两只手的手指缝都干净啦，接下来搓搓手背吧。",
+   "seconds": 5.3
+  },
+  "rub_all": {
+   "file": "audio/rub_all.mp3",
+   "text": "手心、手背、手指缝都搓过啦，真棒！现在把泡泡冲掉。",
+   "seconds": 7.22
+  },
+  "step_rinse": {
+   "file": "audio/step_rinse.mp3",
+   "text": "按住水流，把泡泡冲干净。",
+   "seconds": 3.48
+  },
+  "rinse_done": {
+   "file": "audio/rinse_done.mp3",
+   "text": "泡泡冲干净啦！用毛巾擦干小手。",
+   "seconds": 4.66
+  },
+  "step_dry": {
+   "file": "audio/step_dry.mp3",
+   "text": "拿小毛巾，两只小手分别擦一擦。",
+   "seconds": 4.03
+  },
+  "dry_one": {
+   "file": "audio/dry_one.mp3",
+   "text": "这一只擦干啦，还有另一只。",
+   "seconds": 3.43
+  },
+  "complete": {
+   "file": "audio/complete.mp3",
+   "text": "两只小手都干净啦，真棒！待会儿和老师一起，到洗手池真的洗一次哦。",
+   "seconds": 7.54
+  },
+  "view_palm": {
+   "file": "audio/view_palm.mp3",
+   "text": "这是手心，来回搓一搓。",
+   "seconds": 3.12
+  },
+  "view_back": {
+   "file": "audio/view_back.mp3",
+   "text": "这是手背，手背也要搓。",
+   "seconds": 3.22
+  },
+  "view_gaps": {
+   "file": "audio/view_gaps.mp3",
+   "text": "手指缝里最容易藏脏东西。",
+   "seconds": 3.67
+  },
+  "already_wet": {
+   "file": "audio/already_wet.mp3",
+   "text": "小手已经湿了，接下来抹肥皂吧。",
+   "seconds": 4.01
+  },
+  "need_water_first": {
+   "file": "audio/need_water_first.mp3",
+   "text": "小手还是干的呢，先用水淋湿。",
+   "seconds": 3.86
+  },
+  "need_soap_first": {
+   "file": "audio/need_soap_first.mp3",
+   "text": "先抹上肥皂，搓起来才有泡泡呀。",
+   "seconds": 4.01
+  },
+  "still_dirty": {
+   "file": "audio/still_dirty.mp3",
+   "text": "还有地方没搓到哦，先补一补。",
+   "seconds": 3.89
+  },
+  "already_rinsed": {
+   "file": "audio/already_rinsed.mp3",
+   "text": "已经冲干净啦，接下来用毛巾。",
+   "seconds": 3.67
+  },
+  "still_dirty_dry": {
+   "file": "audio/still_dirty_dry.mp3",
+   "text": "还有地方没洗到，先搓一搓吧。",
+   "seconds": 3.74
+  },
+  "need_rinse": {
+   "file": "audio/need_rinse.mp3",
+   "text": "先冲掉泡泡，再擦干小手。",
+   "seconds": 3.5
+  }
+ }
+}
