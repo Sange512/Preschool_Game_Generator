@@ -1,0 +1,392 @@
+[
+  {
+    "path": "src/browser_checks/browser-controls.mjs",
+    "bytes": 2145,
+    "sha256": "659b76d05c0080d80a0f70b142719b6127095733e528a6c363596a6ddc39068f"
+  },
+  {
+    "path": "src/browser_checks/open-generated.mjs",
+    "bytes": 9170,
+    "sha256": "ef7f5314ec5cd14cc17c738e7d48f4af7517a8847fad51bef43863f31721853e"
+  },
+  {
+    "path": "src/curriculum/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/curriculum/reference-pack.json",
+    "bytes": 213191,
+    "sha256": "dad6fe8228633f184eead6d81cd174ed0aecfccf8efcdd71e1a9b5b4a3c08582"
+  },
+  {
+    "path": "src/curriculum/textbooks/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/curriculum/textbooks/search.py",
+    "bytes": 3458,
+    "sha256": "80924dd5493bf9523d1a8160a74cd76674071d7aced07743f49393beed513279"
+  },
+  {
+    "path": "src/game_engine/__init__.py",
+    "bytes": 88,
+    "sha256": "af95363c30f8a6b8d93fc893e312eaea66d47ac359764b545b0b3ab2c646468c"
+  },
+  {
+    "path": "src/game_engine/design_options.py",
+    "bytes": 3170,
+    "sha256": "b11cbaaa5b18ab3f9f650b01835d31b66a458f78c08eccca8b990a432c90f224"
+  },
+  {
+    "path": "src/game_engine/flow.py",
+    "bytes": 23998,
+    "sha256": "4445cfdd10f80967432af7a85181432463b9bcf98ec0282b223a3dc9d0e21d5d"
+  },
+  {
+    "path": "src/game_engine/runtime.js",
+    "bytes": 1843,
+    "sha256": "0109698d9908f0619257af3c6f9034ee23cb166294f1da4b6a8cc94041b3621b"
+  },
+  {
+    "path": "src/model_gateway/__init__.py",
+    "bytes": 52,
+    "sha256": "6bc2ac228db301befe3bc6bba063fd3c40eb0ea18d00677cb4544b8550a342c2"
+  },
+  {
+    "path": "src/model_gateway/codex_backend.py",
+    "bytes": 4077,
+    "sha256": "0e0baaf478b14b4cfc3282646713bf761f13b75e378c4e04f1488c81945f3cbd"
+  },
+  {
+    "path": "src/model_gateway/credentials.py",
+    "bytes": 839,
+    "sha256": "4e44e2293f0ce4720259039bc28846e34e4708764090a14f3bc26abeeeaabbf5"
+  },
+  {
+    "path": "src/model_gateway/curriculum.py",
+    "bytes": 277,
+    "sha256": "f31134e033a97b87c42dd521eb24f6382df0717b46a410e6ab89d4b651792e58"
+  },
+  {
+    "path": "src/model_gateway/flow.py",
+    "bytes": 7602,
+    "sha256": "266b97ed4fcbfc313ce8f63fea28d6109df44129a9e5e2102c252dd02f166e78"
+  },
+  {
+    "path": "src/spatial_assets/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "src/spatial_assets/blender_assets.py",
+    "bytes": 9250,
+    "sha256": "b0d61453e9c99c60194c8ee7fa32f7299e900781a9b57759765b87845b58f3ec"
+  },
+  {
+    "path": "src/spatial_assets/build_blender_asset.py",
+    "bytes": 4830,
+    "sha256": "308a07a7038cc33c1dc4c02a2a020402da44a1bcd4914bb0ce2dc0c01dbc1c50"
+  },
+  {
+    "path": "src/spatial_assets/schema.py",
+    "bytes": 114,
+    "sha256": "cf59965fa0211257d06ae85134004d362f293a21e4575da61c2aeda0c058a84e"
+  },
+  {
+    "path": "src/spatial_assets/three-bundle.js",
+    "bytes": 5016550,
+    "sha256": "39da57a74d4f200cfc346d584ebede462d789246c8fac82833484710f131690e"
+  },
+  {
+    "path": "src/spatial_assets/THREE-LICENSE.txt",
+    "bytes": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  {
+    "path": "src/teacher_studio/__init__.py",
+    "bytes": 37,
+    "sha256": "de49e1d671913bd07a3729c88336dbc34d6eb185ef10fd45e85c36b553a0d3f1"
+  },
+  {
+    "path": "src/teacher_studio/browser_evidence.py",
+    "bytes": 1292,
+    "sha256": "39f8ff562052cd0d3e0b5e43db50e31a7dff357708d912894925140ad22688f3"
+  },
+  {
+    "path": "src/teacher_studio/catalog.py",
+    "bytes": 421,
+    "sha256": "d6a18d83529301e49dccd0a1669b1ba9e59aa7b1fe6dfbdab4fb03843658acc8"
+  },
+  {
+    "path": "src/teacher_studio/child_role.py",
+    "bytes": 2875,
+    "sha256": "d30ae3561c0b7fb6cb003cb6ee87a4e6bd4a16c110c9b01781b0d40c7f2b55d3"
+  },
+  {
+    "path": "src/teacher_studio/delivery_player.py",
+    "bytes": 4077,
+    "sha256": "21940a185008772000b8e81d1b7ffc2b367d866cfbf236bc5c46c1ad0f2f4c6e"
+  },
+  {
+    "path": "src/teacher_studio/design_tasks.py",
+    "bytes": 4162,
+    "sha256": "fe2a4c047e7e796ae6e7c5c77a01ba83fa4cc7ff48f0795f15643f3168714405"
+  },
+  {
+    "path": "src/teacher_studio/design_worker.py",
+    "bytes": 1894,
+    "sha256": "0d05e22850645ba18bbf4e590b6ebd26eda37bf55c8792a073485ec586820865"
+  },
+  {
+    "path": "src/teacher_studio/evidence_usage.py",
+    "bytes": 6974,
+    "sha256": "0054d3a6697ef23aec11157e71999ad24e521aba986596c095b919981130c167"
+  },
+  {
+    "path": "src/teacher_studio/execution_consistency.py",
+    "bytes": 1630,
+    "sha256": "b56c606d59fef7fdb08cb796eaf01c4f183097445cc63419f8f6e9f550322bf6"
+  },
+  {
+    "path": "src/teacher_studio/focused_context.py",
+    "bytes": 1755,
+    "sha256": "6b6b288ced854810407d0d0568f68d99ed08d3eecad3be13bafea19c4b6f4f79"
+  },
+  {
+    "path": "src/teacher_studio/gameplay_quality.py",
+    "bytes": 3290,
+    "sha256": "2a8e8005350af3bff60f4e3a97ac0c0ec9c0837b46be39648f7997fc4d3300ca"
+  },
+  {
+    "path": "src/teacher_studio/generation_runner.py",
+    "bytes": 1370,
+    "sha256": "40cb46187557f666d5cd5591d3a62af2b50baa33c3ca1cec2b144a8830cc64dd"
+  },
+  {
+    "path": "src/teacher_studio/intent.py",
+    "bytes": 8958,
+    "sha256": "7bc02ac9aed08184210459b12ef58e97d3a62f5d9653bdd790c9397f3d074c9b"
+  },
+  {
+    "path": "src/teacher_studio/knowledge.py",
+    "bytes": 1576,
+    "sha256": "254ac5195f34038f33c7263c3cbb03e432b40ade563e0abfcb030d396cf6446b"
+  },
+  {
+    "path": "src/teacher_studio/knowledge_corpus.py",
+    "bytes": 703,
+    "sha256": "53417cba6d50c559f1c0ede94741e0788cdb98df32322c95d6486a3c238bad7f"
+  },
+  {
+    "path": "src/teacher_studio/open-browser.mjs",
+    "bytes": 20363,
+    "sha256": "2ed6a4961e1a848f40932c6ae1be4ac6e7f6271ebbc79be8d735ccaa065ab8cd"
+  },
+  {
+    "path": "src/teacher_studio/open-inspect.mjs",
+    "bytes": 1700,
+    "sha256": "7114e987f5a394a13229190526df29ef847674d8cfb948457d823d11613a24c0"
+  },
+  {
+    "path": "src/teacher_studio/open_protocol.py",
+    "bytes": 4912,
+    "sha256": "23352853ec929edf6f1ed827a6eb2c5ac8a87214e9426755ecfa302e36a20fc6"
+  },
+  {
+    "path": "src/teacher_studio/open_visual.py",
+    "bytes": 19485,
+    "sha256": "546502c74783b817a39f600884248165f7701a2a0af36551340d0ffedb45c5ab"
+  },
+  {
+    "path": "src/teacher_studio/open_visual_runtime.js",
+    "bytes": 9106,
+    "sha256": "44cfa3b078d7e517f488bc6a32ebed807faab45ca021d3867bd32a5a80bae366"
+  },
+  {
+    "path": "src/teacher_studio/phaser_delivery.py",
+    "bytes": 40339,
+    "sha256": "9667a885edff0af3f5d0bb6d0f0b7bf8fa2158cd6327eb4ca7b7a336f7dcef86"
+  },
+  {
+    "path": "src/teacher_studio/phaser_runtime.js",
+    "bytes": 7218,
+    "sha256": "9b79700130b963e75fc7562dd56f58c4a6764d8daa7c3ef6b02927bf7acbbae0"
+  },
+  {
+    "path": "src/teacher_studio/phaser_vendor/manifest.json",
+    "bytes": 196,
+    "sha256": "56355ab9656763d705f27a3c7145f7dd52b044cf4f5628974b829842937911bf"
+  },
+  {
+    "path": "src/teacher_studio/phaser_vendor/phaser.min.js",
+    "bytes": 1196122,
+    "sha256": "e92ddef111ba42e92d316979c732311757093688ea1810591cb7aa2858eba7a7"
+  },
+  {
+    "path": "src/teacher_studio/presentation.py",
+    "bytes": 2953,
+    "sha256": "35de47b7e8e4152a36cb2188b3f3e2150920d5cb9737e8fbb69ac67a86424392"
+  },
+  {
+    "path": "src/teacher_studio/recovery_policy.py",
+    "bytes": 1991,
+    "sha256": "a333e786b13a07d5ea8f71e12066f5a47a0c2b7ae6636752bed309ca22b5810f"
+  },
+  {
+    "path": "src/teacher_studio/rendered-hit-point.mjs",
+    "bytes": 1067,
+    "sha256": "e1cac4cb9956a1498162480d13f70e9d53c31b6f0b26e4b9c67136c826841d9d"
+  },
+  {
+    "path": "src/teacher_studio/semantic/assembly.py",
+    "bytes": 4485,
+    "sha256": "26abbffaccc71e2ca9783c67b955fae92e84fb2121c9b82dc2253b2a36141236"
+  },
+  {
+    "path": "src/teacher_studio/semantic/exemplars.json",
+    "bytes": 8338,
+    "sha256": "6925825f4f477328748f4dd7e3747baea633b90560e5c956c1d6a8796675ef52"
+  },
+  {
+    "path": "src/teacher_studio/semantic/runtime.html",
+    "bytes": 7656,
+    "sha256": "f6d3f3242f15fab2deff84d09181152188c96f371a60b1922797280c255b113a"
+  },
+  {
+    "path": "src/teacher_studio/semantic/verify.cjs",
+    "bytes": 9920,
+    "sha256": "03fe42ec0a329419829d028186c9cd9f5f5ca9bacab930f9742c29f3e290b02e"
+  },
+  {
+    "path": "src/teacher_studio/semantic_intake.py",
+    "bytes": 19594,
+    "sha256": "025e6a7ffd184d1100128f12a5f25b109f71cb4e20441c977b1c789902763226"
+  },
+  {
+    "path": "src/teacher_studio/semantic_open.py",
+    "bytes": 20396,
+    "sha256": "b5dd345e4244d986a359779da6cbad53085bd3356caccab79e5638819625be60"
+  },
+  {
+    "path": "src/teacher_studio/semantic_pipeline.py",
+    "bytes": 13007,
+    "sha256": "ea2cfd7d439728b83d49d0894720b485fa1808871a8b6a5d09d1168b12c0185c"
+  },
+  {
+    "path": "src/teacher_studio/semantic_planning.py",
+    "bytes": 2670,
+    "sha256": "0770aa1d203fe8ec27a32d55614932c56ca4bb762f7c312531fcb2ff1b08fba5"
+  },
+  {
+    "path": "src/teacher_studio/semantic_spatial.py",
+    "bytes": 12821,
+    "sha256": "41c0c0d46cd56971532f503b6a3a011e83eead1b4ad3b6bbf9c87dc4bf130411"
+  },
+  {
+    "path": "src/teacher_studio/server.py",
+    "bytes": 11922,
+    "sha256": "cd9f58b88a5755701e5f74b3d63cccfd95d89c4359aca57d230ce18cd960a41b"
+  },
+  {
+    "path": "src/teacher_studio/session_design.py",
+    "bytes": 6841,
+    "sha256": "a92b66b16df5207b6c698f9d0f2ccc4a3ba3c77191914eb0cf5d214e9c8022b3"
+  },
+  {
+    "path": "src/teacher_studio/spatial-browser.mjs",
+    "bytes": 22685,
+    "sha256": "665954cf0e5e73d3e74a615025795b7fae28ddc6fce2f5906d50afaf0a428f8d"
+  },
+  {
+    "path": "src/teacher_studio/spatial-game.html",
+    "bytes": 1863,
+    "sha256": "112045c5f54a4ffd2cb92a52f6ccffa96afba0ee1b2ec6baa06a0674acc2a576"
+  },
+  {
+    "path": "src/teacher_studio/spatial-layout-inspect.mjs",
+    "bytes": 2154,
+    "sha256": "0f5a072cfd39b6e871cec6ade5dd89c0191dc06d798a4abd822f7e36dd7e6206"
+  },
+  {
+    "path": "src/teacher_studio/spatial-runtime.js",
+    "bytes": 25028,
+    "sha256": "70e3b520f1ed0fb5fe02633af98d0f4599a1e302bf3d88bfb88f0858cf9d0f99"
+  },
+  {
+    "path": "src/teacher_studio/spatial_delivery.py",
+    "bytes": 33706,
+    "sha256": "34da73b7a22a4509f28018a5e0479359fa4875c351b6ec40e5e0d662f376aaf3"
+  },
+  {
+    "path": "src/teacher_studio/spatial_visual.py",
+    "bytes": 8665,
+    "sha256": "e37746470fa54deca26336fc8315d7378a8c2fbd3c5c4d9548b49b253198c5d8"
+  },
+  {
+    "path": "src/teacher_studio/speech_policy.py",
+    "bytes": 1973,
+    "sha256": "afd8de4e03d41f1936dd0aa5e545303569f70e75a1ae92e72f69d9de5431a813"
+  },
+  {
+    "path": "src/teacher_studio/storage.py",
+    "bytes": 1383,
+    "sha256": "3155592aca23ebb9114cc2530d02b77d6c04866695f76435a467bcd74ab27757"
+  },
+  {
+    "path": "src/teacher_studio/teacher.html",
+    "bytes": 8316,
+    "sha256": "cd0adf68f539fbee802e50bec143a0c4d44d5623f38ce1f040b55482d69d8a5c"
+  },
+  {
+    "path": "src/teacher_studio/teacher.js",
+    "bytes": 15482,
+    "sha256": "b6570bff08688781636bf0d643e372b83f045844bdb6209e0ff32957ccb47c0e"
+  },
+  {
+    "path": "src/teacher_studio/teacher_games.py",
+    "bytes": 2203,
+    "sha256": "da9da06880418e4865fcce1d8b355c84ecd6a2b46ff86216e76784b0ae312643"
+  },
+  {
+    "path": "src/teacher_studio/teacher_library.py",
+    "bytes": 596,
+    "sha256": "0f0c22dffd728546bac9473ca190479641b1a0d15081f20bb67ad35ad3c1143f"
+  },
+  {
+    "path": "src/teacher_studio/teaching_progression.py",
+    "bytes": 6404,
+    "sha256": "04533ee665f721d954b6ab48efe7b7e0c9450318c3a65fcd3d17570c04c49d90"
+  },
+  {
+    "path": "src/teacher_studio/teaching_semantics.py",
+    "bytes": 1813,
+    "sha256": "9ac5a1a3ac487a0c2ef6899521886a49ff3993997bcdbb1f3429bda6b564a7b5"
+  },
+  {
+    "path": "src/teacher_studio/vector_backend.py",
+    "bytes": 1094,
+    "sha256": "23b837673f52e54dd916f838d3b4b1a75f8bf3fc77ca119f2d1bef02cdbd84b3"
+  },
+  {
+    "path": "src/teacher_studio/vector_encoder.py",
+    "bytes": 1942,
+    "sha256": "b1c56aee920876df19eca93b92a4c009b0c85f1133ce82dc6afa920554eab901"
+  },
+  {
+    "path": "src/teacher_studio/vector_worker.py",
+    "bytes": 4802,
+    "sha256": "196f4d7fc9edab895c5dfd477981a7597df9194422879035da0483ef6fe59032"
+  },
+  {
+    "path": "src/teacher_studio/visual_policy.py",
+    "bytes": 3357,
+    "sha256": "1866e69830dd3794e2467ee9493169f02d3bcc6fa5455c8309f342819328a07c"
+  },
+  {
+    "path": "src/teacher_studio/workflow_recovery.py",
+    "bytes": 6173,
+    "sha256": "a7cc0049ca7f4447e53d2aa379ff42c884917b5a40d421ebcf681ab110c4c624"
+  }
+]
