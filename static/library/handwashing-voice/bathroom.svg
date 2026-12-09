@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><pattern id="tile" width="140" height="120" patternUnits="userSpaceOnUse"><rect width="140" height="120" fill="#cceff8"/><path d="M0 0H140V120" fill="none" stroke="#fff" stroke-width="5"/></pattern><linearGradient id="mirror" x2=".7" y2="1"><stop stop-color="#d6f5ff"/><stop offset="1" stop-color="#b6dbef"/></linearGradient></defs>
+<rect width="1600" height="900" fill="#fff5df"/><rect y="395" width="1600" height="505" fill="url(#tile)"/><path d="M0 394H1600" stroke="#80cddc" stroke-width="14"/>
+<!-- Quiet central mirror, kept behind the large playable hands. -->
+<rect x="496" y="36" width="608" height="348" rx="46" fill="#e5c39f" opacity=".25"/><rect x="485" y="25" width="630" height="350" rx="44" fill="#fff"/><rect x="501" y="41" width="598" height="318" rx="31" fill="url(#mirror)"/><path d="M557 95h145M557 117h89" stroke="#fff" stroke-opacity=".7" stroke-width="12" stroke-linecap="round"/>
+<!-- Small shelf and bottle, away from the interactive centre. -->
+<rect x="84" y="295" width="225" height="20" rx="10" fill="#e7ad74"/><path d="M114 315v29m163-29v29" stroke="#e7ad74" stroke-width="12" stroke-linecap="round"/>
+<rect x="116" y="205" width="67" height="88" rx="17" fill="#ffac9e"/><rect x="133" y="184" width="31" height="27" rx="6" fill="#fd796b"/><path d="M148 184v-17h52" fill="none" stroke="#fd796b" stroke-width="12" stroke-linecap="round"/><ellipse cx="149" cy="250" rx="19" ry="23" fill="#ffe8de"/>
+<rect x="222" y="234" width="48" height="59" rx="10" fill="#ffc75c"/><path d="M231 233v-48m13 48v-64m14 64v-40" stroke="#75bdce" stroke-width="9" stroke-linecap="round"/>
+<!-- Towel rail and a sunny towel. -->
+<path d="M1310 159h204" stroke="#adc0d7" stroke-width="14" stroke-linecap="round"/><circle cx="1310" cy="159" r="13" fill="#cfdaea"/><circle cx="1514" cy="159" r="13" fill="#cfdaea"/>
+<path d="M1340 150h125v189q-63 21-125 0z" fill="#ffcf65"/><path d="M1340 294h125m-125 17h125" stroke="#fff2ca" stroke-width="9"/><path d="M1350 344v11m21-8v12m22-10v12m22-12v12m22-14v12m18-15v12" stroke="#efad49" stroke-width="6" stroke-linecap="round"/>
+<path d="M0 819q800-55 1600 0v81H0" fill="#7cc6dc" opacity=".3"/>
+</svg>

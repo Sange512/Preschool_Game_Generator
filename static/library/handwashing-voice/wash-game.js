@@ -1,82 +1,144 @@
-import {T,SpatialKit} from './spatial-kit.js';
-import {HAND_ASSET,buildHands} from './hand-asset.js';
-import {Voice,CLIPS} from './voice.js';
-const $=id=>document.getElementById(id),kit=new SpatialKit($('world')),asset=buildHands(kit),voice=new Voice();
-const labels={palm:'手心',back:'手背',gaps:'指缝'},events=[];let state,input=null,waterVisible=false;
-const FACE=['palm','back','gaps'],SPOKEN={palm:'手心',back:'手背',gaps:'手指缝'},HAND={left:'左手',right:'右手'};
-const sink=new T.Mesh(new T.CylinderGeometry(3.2,2.7,.22,64),new T.MeshStandardMaterial({color:0xc1ded7,roughness:.3}));sink.position.set(0,-1.52,-.25);sink.scale.z=.55;kit.scene.add(sink);
-const rim=new T.Mesh(new T.TorusGeometry(2.9,.08,12,70),new T.MeshStandardMaterial({color:0xf9ffff,roughness:.2}));rim.rotation.x=-Math.PI/2;rim.position.set(0,-1.39,-.25);rim.scale.y=.55;kit.scene.add(rim);
-const pipe=new T.Mesh(new T.CylinderGeometry(.11,.11,1.25,24),new T.MeshStandardMaterial({color:0x86aca6,metalness:.3,roughness:.35}));pipe.position.set(0,1.65,-.65);kit.scene.add(pipe);
-const mouth=new T.Mesh(new T.CylinderGeometry(.12,.12,.7,24),pipe.material);mouth.rotation.x=Math.PI/2;mouth.position.set(0,2.2,-.32);kit.scene.add(mouth);
-const water=new T.Group();kit.scene.add(water);const beads=[];for(let i=0;i<20;i++){const b=new T.Mesh(new T.SphereGeometry(.035,8,8),new T.MeshBasicMaterial({color:0x83cbea,transparent:true,opacity:.8}));water.add(b);beads.push(b);}water.visible=false;let waterPoint=new T.Vector3();
-kit.resolveSurface=object=>object.userData.surfaceSide&&state&&['water','soap','towel'].includes(state.tool)?object.userData.surfaceSide+'_'+state.view:null;
-const steps=['打湿','抹肥皂','分部位搓洗','冲净','擦干'];
-function log(type,detail){events.push({type,detail});if(events.length>160)events.shift();}
-function hint(text,clip){$('feedback').textContent=text;if(!clip)return;if(Array.isArray(clip))voice.playSequence(clip);else voice.play(clip);}
-function stage(){return !state.wet?0:!state.soaped?1:!allClean()?2:!state.rinsed?3:4;}
-function allClean(){return Object.values(state.regions).every(r=>r.cleaned);}
-function missing(){return [...new Set(Object.entries(state.regions).filter(([,r])=>!r.cleaned).map(([id])=>labels[id.split('_')[1]]))].join('、');}
-function reset(){voice.stop();kit.cancel();events.length=0;state={phase:'intro',view:'palm',tool:'water',wet:false,soaped:false,rinsed:false,dry:{left:false,right:false},dryTravel:{left:0,right:0},regions:Object.fromEntries(asset.regions.map(r=>[r.id,{travel:0,cleaned:false}]))};input=null;waterVisible=false;water.visible=false;$('intro').hidden=false;setView('palm',false);paint();hint('小手准备好了吗？一起去吃点心前洗洗手。');}
-function setView(view,announce=true){kit.cancel();state.view=view;asset.setView(view);kit.setCameraView([0,view==='gaps'?1.25:1.4,view==='gaps'?7:8.7],[0,view==='gaps'?.7:.25,0]);document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));$('view-caption').textContent='同一双小手 · '+{palm:'手心朝向你',back:'手背朝向你，看看小指甲',gaps:'靠近看看手指之间'}[view];if(announce&&state.phase==='playing')hint('现在看看'+labels[view]+'，已经搓过的地方会记住。',{palm:'view_palm',back:'view_back',gaps:'view_gaps'}[view]);asset.paint(state);}
-function paint(){
- asset.paint(state);$('steps').innerHTML=steps.map((text,i)=>`<span class="${state.phase==='complete'||i<stage()?'done':i===stage()?'current':''}">${i+1} ${text}</span>`).join('');
- $('coverage').innerHTML=asset.regions.map(r=>`<div class="part ${state.regions[r.id].cleaned?'done':''}">${state.regions[r.id].cleaned?'✓':'○'} ${r.side==='left'?'左侧':'右侧'}小手 · ${labels[r.kind]}</div>`).join('');
- document.querySelectorAll('[data-tool]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.tool===state.tool));b.disabled=state.phase!=='playing';});
- $('status').textContent={water:'在手上按住让水流过，松手就停。',soap:'点到小手上，抹好肥皂。',rub:'在当前部位按住来回搓；光按着不动不算搓洗。',towel:'用毛巾在两只小手上分别来回擦一擦。'}[state.tool];
-}
-function complete(){state.phase='complete';input=null;kit.cancel();hint('每一处都照顾到了！和大人到洗手池练一练吧。','complete');log('complete','all regions and both hands dried');paint();}
-// 搓完一处说什么，取决于「还剩哪些部位」：先补同面的另一只手，两只手都搓完再换下一个面。
-function rubFeedback(id){
- const [side,kind]=id.split('_'),other=side==='left'?'right':'left';
- if(allClean())return{text:'手心、手背和手指缝都搓过啦！用水流冲掉泡泡吧。',clip:'rub_all'};
- if(!state.regions[other+'_'+kind].cleaned)return{text:HAND[side]+'的'+SPOKEN[kind]+'搓干净啦，接下来换'+HAND[other]+'。',clip:'rub_'+side+'_'+kind};
- const next=FACE.find(k=>['left','right'].some(s=>!state.regions[s+'_'+k].cleaned))||'palm';
- return{text:'两只手的'+SPOKEN[kind]+'都干净啦，接下来搓搓'+SPOKEN[next]+'吧。',clip:'face_'+kind+'_to_'+next};
-}
-function cleanIfReady(){if(!input||state.tool!=='rub'||performance.now()-input.start<250)return;const r=state.regions[input.id];if(r&&r.travel>=1&&!r.cleaned){r.cleaned=true;log('cleaned',input.id);paint();const f=rubFeedback(input.id);hint(f.text,f.clip);}}
-kit.callbacks.down=(hit)=>{
- if(state.phase!=='playing'||!hit)return;
- const start=performance.now();waterPoint.copy(hit.point);
- if(state.tool==='water'){
-  if(!state.wet){input={kind:'wet',start,id:hit.id};waterVisible=true;}
-  else if(state.soaped&&allClean()&&!state.rinsed){input={kind:'rinse',start,id:hit.id};waterVisible=true;}
-  else hint(!state.soaped?'小手已经湿润，接下来抹肥皂。':!allClean()?'还有'+missing()+'没搓到，先补搓，再冲泡泡。':'泡泡冲净啦，选毛巾擦干两只小手。',!state.soaped?'already_wet':!allClean()?'still_dirty':'already_rinsed');
- }else if(state.tool==='soap'){
-  if(!state.wet)hint('先用流动的水打湿小手，再抹肥皂。','need_water_first');
-  else if(state.rinsed)hint('已经冲净啦，接下来用毛巾。','already_rinsed');
-  else if(!state.soaped){state.soaped=true;log('soap','both hands');paint();hint('抹好肥皂啦！选“搓一搓”，手心、手背、指缝都要照顾。','soap_done');}
- }else if(state.tool==='rub'){
-  if(!state.soaped||state.rinsed)hint(!state.wet?'先把小手打湿。':!state.soaped?'先抹肥皂，再搓洗。':'泡泡已经冲净，接下来擦干。',!state.wet?'need_water_first':!state.soaped?'need_soap_first':'already_rinsed');
-  else{input={kind:'rub',id:hit.id,start};hint('在'+labels[hit.id.split('_')[1]]+'上来回搓一搓。','rub_start');}
- }else if(state.tool==='towel'){
-  if(!state.rinsed)hint(!allClean()?'还有部位没搓洗，不能直接擦干哦。':'先用水把泡泡冲净，再擦干。',!allClean()?'still_dirty_dry':'need_rinse');
-  else input={kind:'dry',id:hit.id,start};
- }
-};
-kit.callbacks.move=(hit,motion)=>{
- if(input&&['wet','rinse'].includes(input.kind)){const wasRunning=waterVisible;waterVisible=!!hit;if(!hit||!wasRunning)input.start=performance.now();}
- if(!input||!motion.down||!hit||state.phase!=='playing')return;
- waterPoint.copy(hit.point);
- if(input.kind==='rub'&&hit.id===input.id){state.regions[hit.id].travel=Math.min(1.1,state.regions[hit.id].travel+motion.distance);cleanIfReady();asset.paint(state);}
- if(input.kind==='dry'&&hit.id.split('_')[0]===input.id.split('_')[0]){
-  const side=hit.id.split('_')[0];state.dryTravel[side]+=motion.distance;
-  if(!state.dry[side]&&state.dryTravel[side]>=.9&&performance.now()-input.start>=250){state.dry[side]=true;log('dried',side);const both=state.dry.left&&state.dry.right;hint(both?'两只小手都擦干了！':'这只小手擦干啦，再擦另一只。',both?null:'dry_one');if(both)complete();}
- }
-};
-function tickAction(){
- if(state.phase!=='playing'||!kit.drag||!input)return;
- if(['wet','rinse'].includes(input.kind)&&!kit.currentHit)return;
- cleanIfReady();const elapsed=performance.now()-input.start;
- if(input.kind==='wet'&&elapsed>=900){state.wet=true;log('wet','both hands');input.kind='spent';paint();hint('小手打湿啦！松开水流，选肥皂。','wet_done');}
- if(input.kind==='rinse'&&elapsed>=1200){state.rinsed=true;log('rinsed','all foam');input.kind='spent';paint();hint('泡泡冲净啦！松开水流，用毛巾擦干两只小手。','rinse_done');}
-}
-kit.callbacks.up=()=>{cleanIfReady();input=null;waterVisible=false;water.visible=false;};
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{kit.cancel();state.tool=b.dataset.tool;paint();const clip=b.dataset.tool==='water'?(stage()>=3?'step_rinse':'step_wet'):b.dataset.tool==='soap'?'step_soap':b.dataset.tool==='rub'?'step_rub':'step_dry';hint($('status').textContent,clip);});
-$('start').onclick=()=>{state.phase='playing';$('intro').hidden=true;paint();hint('先选水流，在小手上按住，打湿后松手。');voice.playSequence(['intro_welcome','step_wet']);log('start','manual authored prototype');};$('restart').onclick=reset;
-function syncVoiceButton(){const muted=voice.muted;$('voice-toggle').setAttribute('aria-pressed',String(!muted));$('voice-toggle').textContent=muted?'🔇 声音关':'🔊 声音开';}
-$('voice-toggle').onclick=()=>{voice.toggleMuted();syncVoiceButton();};$('voice-replay').onclick=()=>{voice.replay();syncVoiceButton();};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)voice.stop();});
-function snapshot(){return JSON.parse(JSON.stringify({phase:state.phase,completed:state.phase==='complete',progress:Number(state.wet)+Number(state.soaped)+Object.values(state.regions).filter(r=>r.cleaned).length+Number(state.rinsed)+Number(state.dry.left)+Number(state.dry.right),busy:false,view:state.view,tool:state.tool,wet:state.wet,soaped:state.soaped,rinsed:state.rinsed,regions:state.regions,dry:state.dry,water_running:waterVisible,events}));}
-window.spatialProbe=Object.freeze({snapshot,inspect:()=>kit.inspect(),voice:()=>({muted:voice.muted,current:voice.current,last:voice.last,queued:voice.queue.length,history:voice.history.slice(-8)}),asset:()=>JSON.parse(JSON.stringify(HAND_ASSET)),exportAsset:()=>asset.root.toJSON(),surfaces:()=>asset.hands.flatMap(h=>[[-.35,1.22,.18],[-.8,.16,.18]].map((xyz,i)=>{const v=h.body.localToWorld(new T.Vector3(...xyz)).project(kit.camera);return {id:h.side+(i?'_thumb':'_finger'),point:{x:(v.x+1)/2,y:(1-v.y)/2}};})),renderer:()=>({type:'WebGLRenderer',revision:T.REVISION,webgl:kit.renderer.getContext() instanceof WebGL2RenderingContext})});
-reset();function frame(time){tickAction();water.visible=waterVisible;beads.forEach((b,i)=>{const t=((time*.001*1.4+i/20)%1);b.position.lerpVectors(new T.Vector3(0,2.15,.1),waterPoint,t);b.position.x+=Math.sin(i*3.7)*.04;});kit.render();requestAnimationFrame(frame);}requestAnimationFrame(frame);
+import * as T from './vendor/three.module.js';
+import {Voice} from './voice.js';
+import {COMPLETE,FIELDS as fields,TOOLS as STAGE_TOOLS,requiredMask,coverage,completed,remainingIndices,nextStage} from './wash-progress.js';
+const $=id=>document.getElementById(id),voice=new Voice(),host=$('world');
+const icons={water:'<path d="M32 5C26 20 13 30 13 42a19 19 0 0038 0C51 30 38 20 32 5" fill="#66c8ef"/><path d="M23 40q-2 10 8 11" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>',soap:'<rect x="7" y="25" width="49" height="30" rx="12" fill="#ffa99f" transform="rotate(-12 32 40)"/><ellipse cx="32" cy="38" rx="13" ry="6" fill="#ffd7ce"/><g fill="#a4deed"><circle cx="19" cy="15" r="7"/><circle cx="41" cy="13" r="5"/></g>',rub:'<g fill="#ffc992" stroke="#e7a775" stroke-width="2"><rect x="13" y="24" width="27" height="33" rx="13" transform="rotate(-22 30 40)"/><rect x="29" y="12" width="24" height="37" rx="12" transform="rotate(22 40 35)"/></g><path d="M8 17l9-7 7 6M41 55l8 5 7-7" fill="none" stroke="#67bbae" stroke-width="4"/>',towel:'<rect x="10" y="10" width="44" height="44" rx="7" fill="#ffc95e"/><path d="M15 41h34M15 46h34" stroke="#fff5d4" stroke-width="3"/><path d="M18 54v5m8-5v5m9-5v5m9-5v5" stroke="#e3a538" stroke-width="3"/>'};
+$('tools').innerHTML=Object.entries(icons).map(([key,svg])=>`<button data-tool="${key}"><svg viewBox="0 0 64 64" aria-hidden="true">${svg}</svg><span>${{water:'水流',soap:'肥皂',rub:'搓搓',towel:'毛巾'}[key]}</span></button>`).join('');
+const scene=new T.Scene();scene.background=null;const camera=new T.PerspectiveCamera(36,1,.1,50);camera.position.set(0,1.5,9.6);camera.lookAt(0,.35,0);
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;host.append(renderer.domElement);const canvas=renderer.domElement;
+scene.add(new T.HemisphereLight(0xfffaf3,0xc9aba6,1.35));const light=new T.DirectionalLight(0xfff0e7,2.0);light.position.set(-3,5,6);scene.add(light);const fill=new T.DirectionalLight(0xe5f7ff,1.2);fill.position.set(4,2,-3);scene.add(fill);
+const basinMat=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.19,clearcoat:.6});
+const profile=[[0,-1.63],[1.6,-1.63],[2.65,-1.53],[3.0,-1.33],[3.12,-1.23],[3.22,-1.27],[3.16,-1.39],[2.78,-1.70],[1.6,-1.83],[0,-1.83]].map(([x,y])=>new T.Vector2(x,y));
+const sink=new T.Mesh(new T.LatheGeometry(profile,80),basinMat);sink.scale.z=.62;scene.add(sink);
+const drain=new T.Mesh(new T.CylinderGeometry(.19,.19,.025,32),new T.MeshStandardMaterial({color:0x8790a3,metalness:.7,roughness:.2}));drain.position.set(0,-1.60,.2);scene.add(drain);
+// Neutral studio reflection panels give silver and water readable highlights.
+const envFaces=Array.from({length:6},(_,i)=>{const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d'),g=ctx.createLinearGradient(0,0,64,64);g.addColorStop(0,'#f7f2ec');g.addColorStop(1,i===3?'#c5c8da':'#dbe6f5');ctx.fillStyle=g;ctx.fillRect(0,0,64,64);ctx.fillStyle='#ffffff';ctx.fillRect(12,6,14,44);return c;});const env=new T.CubeTexture(envFaces);env.needsUpdate=true;scene.environment=env;scene.environmentIntensity=.32;
+const hands=[],ray=new T.Raycaster(),pointer=new T.Vector2(),brushPoint=new T.Vector3(),temp=new T.Vector3(),normal=new T.Vector3();let guideTime=-Infinity,guidePoint=null,guideNormal=null;let state,drag=null,rotating=false,angle=0,tilt=0,lastPoint=null,waterOn=false,loaded=false;
+const target=new T.Mesh(new T.RingGeometry(.15,.18,40),new T.MeshBasicMaterial({color:0xffd167,side:T.DoubleSide,transparent:true,opacity:.9,depthTest:false}));target.renderOrder=9;scene.add(target);
+const water=new T.Group();scene.add(water);for(let i=0;i<36;i++){const p=new T.Mesh(new T.SphereGeometry(.028,8,6),new T.MeshBasicMaterial({color:i%3?0xffffff:0x98d7fa,transparent:true,opacity:.7}));water.add(p);}water.visible=false;
+const waterCanvas=document.createElement('canvas');waterCanvas.width=64;waterCanvas.height=256;const wc=waterCanvas.getContext('2d');wc.fillStyle='#bde8ff';wc.fillRect(0,0,64,256);for(let i=0;i<16;i++){wc.strokeStyle=i%3?'#ffffff80':'#7ec9ed66';wc.lineWidth=i%3?1:3;wc.beginPath();for(let y=0;y<256;y+=3){const x=(i*11%64)+Math.sin(y*.035+i)*2;if(y===0)wc.moveTo(x,y);else wc.lineTo(x,y);}wc.stroke();}const waterTexture=new T.CanvasTexture(waterCanvas);waterTexture.wrapS=waterTexture.wrapT=T.RepeatWrapping;waterTexture.repeat.set(1,2);
+const stream=new T.Mesh(new T.CylinderGeometry(.072,.048,1,16,20,true),new T.MeshPhysicalMaterial({map:waterTexture,color:0xbce8ff,transparent:true,opacity:.68,transmission:.25,thickness:.12,ior:1.333,roughness:.10,clearcoat:1,depthWrite:false}));stream.visible=false;scene.add(stream);
+const flexSpout=new T.Mesh(new T.BufferGeometry(),new T.MeshStandardMaterial({color:0xc1c7d2,metalness:.85,roughness:.24}));const flexNozzle=new T.Mesh(new T.SphereGeometry(1,24,12),new T.MeshStandardMaterial({color:0xf0f2f7,metalness:.3,roughness:.2}));flexNozzle.scale.set(.16,.09,.16);scene.add(flexSpout,flexNozzle);let previousSpout=new T.Vector3(999,999,999);const nozzleSource=new T.Vector3(0,1.85,.16),spoutHome=new T.Vector3(0,1.85,.16),waterEnd=new T.Vector3(0,-1.48,.16);const pendingPulse={value:0},pendingTint={value:new T.Color('#ffc44a')};const flowUniform={value:0};stream.material.onBeforeCompile=shader=>{shader.uniforms.flowTime=flowUniform;shader.vertexShader='uniform float flowTime;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.xz *= 1.0 + .075*sin(position.y*43.0-flowTime*18.0)+.035*sin(position.y*81.0+flowTime*12.0);');};
+const splashRings=Array.from({length:3},()=>{const r=new T.Mesh(new T.RingGeometry(.09,.115,32),new T.MeshBasicMaterial({color:0xe4f7ff,side:T.DoubleSide,transparent:true,opacity:.6,depthWrite:false}));scene.add(r);return r;});let contactNormal=new T.Vector3(0,0,1);
+function animateWater(time,dt){const aim=waterOn?new T.Vector3(brushPoint.x,1.85,brushPoint.z):spoutHome;nozzleSource.lerp(aim,1-Math.exp(-Math.min(dt,.08)*8));const source=nozzleSource;flowUniform.value=time*.001;
+// One spout stays visible for the entire session; releasing water only returns it home.
+flexSpout.visible=flexNozzle.visible=loaded;const originalSpout=scene.getObjectByName('faucet_arch'),originalNozzle=scene.getObjectByName('aerator');if(originalSpout)originalSpout.visible=false;if(originalNozzle)originalNozzle.visible=false;
+if(previousSpout.distanceTo(source)>.004){const path=new T.CatmullRomCurve3([new T.Vector3(0,-1.25,-.95),new T.Vector3(0,.7,-.95),new T.Vector3(source.x*.4,1.92,-.8),new T.Vector3(source.x,2.12,source.z-.2),source.clone()]);flexSpout.geometry.dispose();flexSpout.geometry=new T.TubeGeometry(path,48,.13,12,false);previousSpout.copy(source);}flexNozzle.position.copy(source);
+const aligned=Math.hypot(source.x-brushPoint.x,source.z-brushPoint.z)<.12;waterEnd.y=T.MathUtils.lerp(waterEnd.y,aligned?brushPoint.y:-1.48,1-Math.exp(-Math.min(dt,.08)*14));waterEnd.x=source.x;waterEnd.z=source.z;const direction=waterEnd.clone().sub(source);
+stream.visible=waterOn;water.visible=waterOn&&aligned;waterTexture.offset.y-=dt*1.7;stream.position.copy(source).add(waterEnd).multiplyScalar(.5);stream.scale.y=direction.length();stream.scale.x=stream.scale.z=1+.07*Math.sin(time*.018);stream.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),direction.normalize());water.children.forEach((b,i)=>{const t=(time*.002+i/36)%1,a=i*2.399;const tangent=new T.Vector3(Math.cos(a),Math.sin(a),0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),contactNormal));b.position.copy(brushPoint).addScaledVector(tangent,t*.34).addScaledVector(contactNormal,Math.sin(t*Math.PI)*.18);b.position.y-=t*t*.38;b.scale.set((1-t*.65)*.75,(1-t*.4)*1.4,(1-t*.65)*.75);});splashRings.forEach((r,i)=>{const t=(time*.0018+i/3)%1;r.visible=waterOn&&aligned;r.position.copy(brushPoint).addScaledVector(contactNormal,.024);r.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),contactNormal);r.scale.setScalar(1+t*2.6);r.material.opacity=(1-t)*.5;});}
+function geometry(d){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(d.position,3));g.setAttribute('normal',new T.Float32BufferAttribute(d.normal,3));g.setIndex(d.index);return g;}
+// Surface state lives on the Blender mesh. Brushes travel along connected edges,
+// never directly through the air between two neighbouring fingers.
+const BRUSH=.34;
+const ratio=coverage,all=key=>completed(hands,key),remaining=remainingIndices;
+function cleanliness(h){return ratio(h,'clean');}
+function allClean(){return state.stageIndex>=3;}
+function step(){return Math.min(state.stageIndex,4);}
+function hint(text,clip){$('feedback').textContent=text;if(clip)voice.play(clip);}
+function refreshState(){if(state.phase!=='playing'||state.stageIndex>=5)return;const next=nextStage(hands,state.stageIndex);if(next===state.stageIndex)return;
+state.stageIndex=next;guideTime=-Infinity;state.wet=state.stageIndex>=1;state.soaped=state.stageIndex>=2;state.rinsed=state.stageIndex>=4;state.dry=hands.map(h=>ratio(h,'dry')===1);state.cleanAnnounced=state.stageIndex>=3;waterOn=false;
+if(state.stageIndex===5){state.phase='complete';$('finish').hidden=false;hint('小手洗干净啦','complete');}
+else{state.tool=STAGE_TOOLS[state.stageIndex];const messages=['','打湿完成，抹肥皂吧','抹皂完成，搓搓小手','搓洗完成，冲掉泡泡','泡泡冲净，擦干小手'];hint(messages[state.stageIndex],['','wet_done','soap_done','rub_all','rinse_done'][state.stageIndex]);}
+ui();}
+let lastCanvasPointer=null;
+const toolCursor=document.createElement('div');toolCursor.id='tool-cursor';toolCursor.hidden=true;toolCursor.setAttribute('aria-hidden','true');document.querySelector('.play').append(toolCursor);
+function hideToolCursor(){lastCanvasPointer=null;toolCursor.hidden=true;canvas.style.cursor='default';}
+function updateToolCursor(event=null){if(event)lastCanvasPointer=event.pointerType==='touch'?null:{x:event.clientX,y:event.clientY};const r=canvas.getBoundingClientRect(),p=lastCanvasPointer,inside=p&&p.x>=r.left&&p.x<=r.right&&p.y>=r.top&&p.y<=r.bottom;const show=inside&&state?.phase==='playing'&&!rotating&&['soap','towel'].includes(state.tool);toolCursor.hidden=!show;if(show){if(toolCursor.dataset.cursorTool!==state.tool){toolCursor.dataset.cursorTool=state.tool;toolCursor.innerHTML='<svg viewBox="0 0 64 64">'+icons[state.tool]+'</svg>';}toolCursor.style.left=p.x-r.left+'px';toolCursor.style.top=p.y-r.top+'px';canvas.style.cursor='none';}else canvas.style.cursor=rotating?'grab':'default';}
+function ui(){updateAllPending();updateToolCursor();const s=step();$('steps').innerHTML=['打湿','抹皂','搓洗','冲净','擦干'].map((t,i)=>`<div aria-label="${t}" title="${t}" class="step ${state.phase==='complete'||i<s?'done':i===s?'current':''}"><b>${state.phase==='complete'||i<s?'✓':['💧','🧼','✦','💧','▤'][i]}</b></div>`).join('');document.querySelectorAll('[data-tool]').forEach(b=>{b.setAttribute('aria-pressed',String(!rotating&&b.dataset.tool===state.tool));b.classList.toggle('next',state.phase==='playing'&&!rotating&&b.dataset.tool===['water','soap','rub','water','towel'][s]);b.disabled=!loaded||state.phase!=='playing'||b.dataset.tool!==STAGE_TOOLS[state.stageIndex];});$('rotate').setAttribute('aria-pressed',String(rotating));$('rotate').textContent=rotating?'✓ 转好了':'⟳ 转一转';$('angle').hidden=!rotating;$('angle').disabled=!rotating;document.querySelector('.tilt-control').hidden=!rotating;$('tilt').disabled=!rotating;$('gesture').textContent=rotating?'拖动可上下左右转动；点转好了继续洗':state.tool==='rub'?'按住来回搓':state.tool==='soap'?'来回涂一涂，手心手背都要抹':state.tool==='towel'?'来回擦干每一面':'让水流过每一面';}
+const baseColor=new T.Color('#ffc797'),dirtColor=new T.Color('#b77b63'),soapColor=new T.Color('#fff0d9');const dummy=new T.Object3D();
+const palmSkin=new T.Color('#ffb39f'),backSkin=new T.Color('#f3a18d'),creaseTint=new T.Color('#bb6b54'),blushTint=new T.Color('#f68677'),vertexColor=new T.Color();
+function makeHandMaterial(side=0){const material=new T.MeshLambertMaterial({vertexColors:true,emissive:0x9b3d46,emissiveIntensity:.08});material.onBeforeCompile=shader=>{shader.uniforms.pendingPulse=pendingPulse;shader.uniforms.pendingTint=pendingTint;shader.uniforms.dirtVariation={value:side*.18};shader.vertexShader='attribute float pending; attribute float dirt; varying float vPending; varying float vDirt; varying vec3 vDirtPosition;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPending=pending;vDirt=dirt;vDirtPosition=position;');shader.fragmentShader='varying float vPending; varying float vDirt; varying vec3 vDirtPosition; uniform float pendingPulse; uniform vec3 pendingTint; uniform float dirtVariation;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+vec2 mudP=vDirtPosition.xy+vec2(dirtVariation,0.);float edgeNoise=.16*sin(mudP.x*47.+mudP.y*31.+vDirtPosition.z*13.)+.10*sin(mudP.x*83.-mudP.y*57.)+.13*sin(mudP.x*19.+mudP.y*23.);
+float blotA=length((mudP-vec2(-.29,.14))/vec2(.21,.14));
+float blotB=length((mudP-vec2(.34,-.23))/vec2(.17,.23));
+float blotC=length((mudP-vec2(.12,.72))/vec2(.12,.19));
+float blotD=length((mudP-vec2(-.56,.98))/vec2(.10,.15));
+float smearA=(1.-smoothstep(.50,1.08,blotA+edgeNoise))*.92;
+float smearB=(1.-smoothstep(.45,1.12,blotB-edgeNoise*.8))*.64;
+float smearC=(1.-smoothstep(.55,1.05,blotC+edgeNoise*.9))*.80;
+float smearD=(1.-smoothstep(.40,1.15,blotD-edgeNoise))*.53;
+float mudTone=clamp(.5+.27*sin(mudP.x*21.+mudP.y*17.+vDirtPosition.z*9.)+.18*sin(mudP.x*39.-mudP.y*26.),0.,1.);
+float mudAlpha=vDirt*max(max(smearA,smearB),max(smearC,smearD))*(.76+.24*mudTone);
+diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.19,.068,.024),vec3(.43,.23,.10),mudTone),mudAlpha);
+float stripe=1.0-smoothstep(1.5,3.0,mod(gl_FragCoord.x+gl_FragCoord.y,15.0));
+float breath=.88+.12*sin(pendingPulse*2.4);
+float boundary=clamp(length(vec2(dFdx(vPending),dFdy(vPending)))*5.0,0.0,1.0);
+float amount=clamp(vPending*(.13+.27*stripe)*breath+boundary*.7,0.0,.85);
+diffuseColor.rgb=mix(diffuseColor.rgb,pendingTint,amount);`);};return material;}
+function updatePending(h){const attribute=h.mesh.geometry.getAttribute('pending'),field=fields[state.stageIndex];if(!attribute)return;for(let i=0;i<attribute.count;i++)attribute.setX(i,state.phase==='playing'&&field&&h.required[i]&&h[field][i]<COMPLETE?1:0);attribute.needsUpdate=true;const dirt=h.mesh.geometry.attributes.dirt;for(let i=0;i<dirt.count;i++)dirt.setX(i,h.required[i]?1-h.clean[i]:0);dirt.needsUpdate=true;}
+function updateAllPending(){for(const hand of hands)updatePending(hand);}
+function paintHand(h){h.foamRadiusMax=0;const colors=h.mesh.geometry.attributes.color,p=h.mesh.geometry.attributes.position;for(let i=0;i<h.clean.length;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const palm=z>0;const pattern=(h.required[i]?1:0)*(.12+.25*(.5+.5*Math.sin(x*7+y*5+Math.sin(z*13)))*(.65+.35*Math.cos(y*12-x*3)));const c=vertexColor.copy(palm?palmSkin:backSkin).lerp(dirtColor,pattern*(1-h.clean[i]));const detail=h.detail[i]||0;const blush=.14*Math.exp(-((x+.38)**2/.15+(y+.1)**2/.25))+.12*Math.exp(-((y-1.05)**2/.30));c.lerp(blushTint,blush);c.lerp(creaseTint,detail*.26);const wet=h.wet[i]*(1-h.dry[i]);c.lerp(blushTint,wet*.015);c.lerp(soapColor,h.soap[i]*(1-h.rinsed[i])*(.065-.035*h.clean[i]));colors.setXYZ(i,c.r,c.g,c.b);}colors.needsUpdate=true;updatePending(h);const n=h.mesh.geometry.attributes.normal;for(let k=0;k<h.effectSamples.length;k++){const i=h.effectSamples[k];const pos=new T.Vector3().fromBufferAttribute(p,i),norm=new T.Vector3().fromBufferAttribute(n,i);dummy.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),norm);const amount=h.soap[i]*(1-h.rinsed[i]);const tangent=new T.Vector3(0,1,0).cross(norm).normalize();if(tangent.lengthSq()<.1)tangent.set(1,0,0);const across=new T.Vector3().crossVectors(norm,tangent);const radius=amount>.04?(.045+(k%4)*.010)*amount*(.72+.62*h.clean[i]):0;for(let lobe=0;lobe<3;lobe++){dummy.position.copy(pos).addScaledVector(norm,.042);if(lobe)dummy.position.addScaledVector(tangent,(lobe===1?1:-1)*radius*.66).addScaledVector(across,radius*.35);dummy.scale.setScalar(radius*(lobe?.66:1));dummy.updateMatrix();h.foam.setMatrixAt(k*3+lobe,dummy.matrix);}h.foamRadiusMax=Math.max(h.foamRadiusMax||0,radius);}const wetness=h.film.geometry.attributes.wetness;for(let i=0;i<wetness.count;i++)wetness.setX(i,h.wet[i]*(1-h.dry[i]));wetness.needsUpdate=true;h.foam.instanceMatrix.needsUpdate=true;}
+// Surface-bound, translucent flow ribbons, not blue particles stuck to the skin.
+// Reference-driven wet sheen: transparent domes, broken reflection patches and runnels.
+// These optical cues live on the water film, leaving the warm matte skin unchanged.
+function makeWaterFilmMaterial(side=0){return new T.ShaderMaterial({uniforms:{time:pendingPulse,variation:{value:side*19.37+4.13}},transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,vertexShader:`attribute float wetness;
+varying float vWet; varying vec3 vFlow; varying vec3 vLocal; varying vec3 vLocalNormal; varying vec3 vWorldNormal;
+void main(){vWet=wetness;vLocal=position;vLocalNormal=normal;vec4 world=modelMatrix*vec4(position+normal*.007,1.0);vFlow=world.xyz;vWorldNormal=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*world;}`,
+fragmentShader:`uniform float time; uniform float variation; varying float vWet; varying vec3 vFlow; varying vec3 vLocal; varying vec3 vLocalNormal; varying vec3 vWorldNormal;
+float hash21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise21(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash21(i),hash21(i+vec2(1.,0.)),f.x),mix(hash21(i+vec2(0.,1.)),hash21(i+1.),f.x),f.y);}
+vec3 beadLayer(vec2 uv,float scale,float density,vec3 N,vec3 H,vec3 T,vec3 B,float seedOffset){
+vec2 grid=uv/scale+vec2(variation+seedOffset,seedOffset*.71),cell=floor(grid);float seed=hash21(cell);
+vec2 center=vec2(.19+.62*hash21(cell+3.7),.19+.62*hash21(cell+8.3));vec2 q=fract(grid)-center;
+float rotation=(hash21(cell+9.2)-.5)*1.3;mat2 rot=mat2(cos(rotation),-sin(rotation),sin(rotation),cos(rotation));q=rot*q;
+float size=.045+.235*pow(hash21(cell+1.2),1.7);vec2 radii=vec2(size,size*(.85+.85*hash21(cell+5.1)));vec2 e=q/radii;float d2=dot(e,e);
+float bead=step(1.-density,seed)*(1.-smoothstep(.76,1.,d2));float dome=sqrt(max(.001,1.-min(d2,1.)));
+vec2 slope=transpose(rot)*e;vec3 dropN=normalize(N*dome-T*slope.x*.65-B*slope.y*.65);
+float spec=pow(max(dot(dropN,H),0.),45.+30.*hash21(cell+7.1))*bead;
+vec2 g=(e-vec2(-.27,.32))/vec2(.11+.07*seed,.16+.15*hash21(cell+2.9));float glint=exp(-dot(g,g))*bead;
+float rim=pow(clamp(d2,0.,1.),7.)*bead;
+return vec3(bead*.022,spec*.72+glint*.50,rim*.065);}
+void main(){if(vWet<.025)discard;
+vec3 N=normalize(vWorldNormal),V=normalize(cameraPosition-vFlow),L=normalize(vec3(-.5,.8,.9)),H=normalize(V+L);
+vec3 absN=abs(normalize(vLocalNormal));vec2 uv=absN.z>absN.x&&absN.z>absN.y?vLocal.xy:absN.x>absN.y?vLocal.zy:vLocal.xz;
+vec2 warp=uv+.085*vec2(noise21(uv*5.+variation)-.5,noise21(uv*6.3+variation+15.)-.5);
+vec3 T=normalize(cross(abs(N.y)>.9?vec3(0.,0.,1.):vec3(0.,1.,0.),N)),B=normalize(cross(N,T));
+vec3 beads=beadLayer(warp,.28,.66,N,H,T,B,0.)+beadLayer(warp+vec2(.071,-.093),.145,.38,N,H,T,B,37.);
+// Domain warping and nonperiodic masks vary length, width, gaps and curvature independently.
+float distortion=noise21(warp*12.+variation)*4.;float width=12.+24.*noise21(warp*7.1+31.);
+float lane=pow(1.-abs(sin(warp.x*27.+distortion+warp.y*.7)),width);
+float fragments=smoothstep(.48,.72,noise21(warp*vec2(14.,24.)+vec2(variation,time*.23)));
+vec2 alternate=mat2(.981,-.194,.194,.981)*warp;
+float fineLane=pow(1.-abs(sin(alternate.x*43.+noise21(alternate*18.+7.)*3.)),20.);
+float fineBreak=smoothstep(.59,.78,noise21(alternate*vec2(22.,35.)+vec2(variation+9.,time*.12)));
+float runnel=lane*fragments*.24+fineLane*fineBreak*.13;
+float reflectionPatch=noise21(warp*vec2(9.,16.)+variation);
+float sheetSpec=pow(max(dot(N,H),0.),30.)*(.10+.20*reflectionPatch)*smoothstep(.27,.76,reflectionPatch);
+float alpha=vWet*clamp(.010+sheetSpec+beads.x+beads.y+beads.z+runnel,0.,.85);
+gl_FragColor=vec4(vec3(1.0,.985,.96),alpha);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});}
+function configureCamera(){const gap=state?.view==='gaps';camera.fov=32;const target=gap?new T.Vector3(0,.40,.60):new T.Vector3(0,.30,0);const depth=gap?Math.max(4.15,4.6/(2*Math.tan(16*Math.PI/180)*camera.aspect)):Math.max(7,5.6/(2*Math.tan(16*Math.PI/180)*camera.aspect));camera.position.set(0,gap?.75:.85,target.z+depth);camera.lookAt(target);camera.updateProjectionMatrix();document.querySelector('.play').classList.toggle('gap-closeup',gap);}
+function reset(){voice.stop();drag=null;waterOn=false;rotating=false;angle=tilt=0;state={phase:'intro',tool:'water',wet:false,soaped:false,rinsed:false,dry:[false,false],view:'palm',cleanAnnounced:false,stageIndex:0};for(const h of hands){for(const field of fields)h[field].fill(0);paintHand(h);}turn();$('intro').hidden=false;$('finish').hidden=true;hint('一起洗洗小手');ui();}
+function turn(){guideTime=-Infinity;configureCamera();for(const h of hands)h.group.rotation.set(tilt,angle,0,'YXZ');scene.updateMatrixWorld(true);$('angle').value=Math.round(angle*180/Math.PI);if($('tilt'))$('tilt').value=Math.round(tilt*180/Math.PI);document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.view==='palm'&&Math.abs(angle)<.05&&Math.abs(tilt)<.05)||(b.dataset.view==='back'&&Math.abs(Math.abs(angle)-Math.PI)<.05&&Math.abs(tilt)<.05)||(b.dataset.view==='gaps'&&state.view==='gaps'))));}
+function pick(e){const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pointer,camera);scene.updateMatrixWorld(true);return ray.intersectObjects(hands.map(h=>h.mesh),false)[0];}
+function adjacency(g){const p=g.attributes.position,links=Array.from({length:p.count},()=>new Map()),idx=g.index.array;for(let i=0;i<idx.length;i+=3){for(const [a,b] of [[idx[i],idx[i+1]],[idx[i+1],idx[i+2]],[idx[i+2],idx[i]]]){const d=new T.Vector3().fromBufferAttribute(p,a).distanceTo(new T.Vector3().fromBufferAttribute(p,b));links[a].set(b,d);links[b].set(a,d);}}return links;}
+function brushArea(h,hit){const p=h.mesh.geometry.attributes.position,local=h.mesh.worldToLocal(hit.point.clone()),dist=new Map(),queue=[];for(const i of [hit.face.a,hit.face.b,hit.face.c]){const d=new T.Vector3().fromBufferAttribute(p,i).distanceTo(local);dist.set(i,d);queue.push(i);}for(let k=0;k<queue.length;k++){const i=queue[k],d=dist.get(i);if(d>BRUSH)continue;for(const [j,length] of h.links[i]){const next=d+length;if(next<=BRUSH&&next<(dist.get(j)??Infinity)){dist.set(j,next);queue.push(j);}}}return dist;}
+function applyBrush(hit,amount){if(!hit||state.phase!=='playing'||state.tool!==STAGE_TOOLS[state.stageIndex]||drag&&drag.stage!==state.stageIndex)return;const h=hands.find(h=>h.mesh===hit.object);brushPoint.copy(hit.point);contactNormal.copy(hit.face.normal).transformDirection(hit.object.matrixWorld);let changed=false;waterOn=state.tool==='water';for(const [i,d] of brushArea(h,hit)){if(!h.required[i])continue;const a=amount*T.MathUtils.clamp((BRUSH-d)/.10,0,1);if(a<=0)continue;if(state.tool==='water'){h.wet[i]=Math.min(1,h.wet[i]+a);h.dry[i]=0;if(state.stageIndex===3)h.rinsed[i]=Math.min(1,h.rinsed[i]+a);}else if(state.tool==='soap'){if(h.wet[i]<.05)continue;h.soap[i]=Math.min(1,h.soap[i]+a);h.rinsed[i]=0;}else if(state.tool==='rub'){if(h.soap[i]<.05||h.rinsed[i]>.85)continue;h.clean[i]=Math.min(1,h.clean[i]+a);}else if(state.tool==='towel'){if(h.rinsed[i]<.85)continue;h.dry[i]=Math.min(1,h.dry[i]+a);}const field=fields[state.stageIndex];if(h[field][i]>=COMPLETE)h[field][i]=1;changed=true;}if(changed){paintHand(h);guideTime=-Infinity;refreshState();}}
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointerdown',e=>{if(state.phase!=='playing'||e.button!==0)return;const hit=pick(e);canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,rotate:rotating,hit:null,stage:state.stageIndex,lastBrush:performance.now()};lastPoint=null;if(!drag.rotate){drag.hit=hit;applyBrush(hit,.45);}});
+canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();const hit=pick(e);updateToolCursor(e);if(toolCursor.hidden)canvas.style.cursor=rotating?'grab':hit?'crosshair':'default';$('brush').hidden=rotating||!hit||state.phase!=='playing'||!!drag?.rotate;$('brush').style.left=e.clientX-r.left+'px';$('brush').style.top=e.clientY-r.top+'px';if(hit){const center=hit.point.clone().project(camera),edge=hit.point.clone().add(new T.Vector3(BRUSH,0,0)).project(camera);const size=Math.abs(edge.x-center.x)*r.width;$('brush').style.width=$('brush').style.height=size+'px';}if(!drag)return;if(drag.rotate){angle+=(e.clientX-drag.x)*.012;angle=Math.atan2(Math.sin(angle),Math.cos(angle));tilt+=(e.clientY-drag.y)*.010;tilt=Math.atan2(Math.sin(tilt),Math.cos(tilt));turn();}else{drag.hit=hit;if(hit&&(!lastPoint||lastPoint.distanceTo(hit.point)>.02)){applyBrush(hit,.40);drag.lastBrush=performance.now();lastPoint=hit.point.clone();}if(!hit)waterOn=false;}drag.x=e.clientX;drag.y=e.clientY;});
+function stop(){drag=null;lastPoint=null;waterOn=false;$('brush').hidden=true;}canvas.addEventListener('pointerup',()=>{flushHold();stop();});for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,stop);canvas.addEventListener('pointerenter',updateToolCursor);canvas.addEventListener('pointerleave',()=>{hideToolCursor();if(!drag)$('brush').hidden=true;});window.addEventListener('blur',hideToolCursor);document.addEventListener('visibilitychange',()=>{if(document.hidden)hideToolCursor();});window.addEventListener('blur',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();voice.stop();}});
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{if(b.disabled)return;stop();rotating=false;state.tool=b.dataset.tool;hint({water:allClean()?'冲掉每一面的泡泡':'打湿小手的每一面',soap:'每一面都抹上肥皂',rub:'搓搓深色的地方',towel:'擦干小手的每一面'}[state.tool],state.tool==='water'?(allClean()?'step_rinse':'step_wet'):'step_'+state.tool.replace('towel','dry'));ui();});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{stop();state.view=b.dataset.view;angle=state.view==='back'?Math.PI:0;tilt=state.view==='gaps'?1.15:0;turn();hint({palm:'看看手心',back:'看看手背',gaps:'找找手指缝'}[state.view],'view_'+state.view);});
+$('rotate').onclick=()=>{stop();rotating=!rotating;if(rotating&&state.view==='gaps'){state.view='free';turn();}ui();};$('angle').oninput=e=>{if(!rotating)return;stop();angle=Number(e.target.value)*Math.PI/180;turn();};
+const tiltLabel=document.createElement('label');tiltLabel.className='tilt-control';tiltLabel.innerHTML='↕ <input id="tilt" type="range" min="-180" max="180" value="0" aria-label="上下转动小手">';document.querySelector('.views').append(tiltLabel);$('tilt').oninput=e=>{if(!rotating)return;stop();tilt=Number(e.target.value)*Math.PI/180;turn();};$('angle').setAttribute('aria-label','左右转动小手');
+$('restart').onclick=reset;$('again').onclick=reset;$('start').onclick=()=>{if(!loaded)return;state.phase='playing';$('intro').hidden=true;hint('打湿每一面，翻过来也洗洗','step_wet');ui();};$('voice-toggle').onclick=()=>{voice.toggleMuted();$('voice-toggle').textContent=voice.muted?'♫':'♪';$('voice-toggle').setAttribute('aria-pressed',String(!voice.muted));};$('voice-replay').onclick=()=>{voice.replay();$('voice-toggle').textContent='♪';$('voice-toggle').setAttribute('aria-pressed','true');};
+new ResizeObserver(()=>{camera.aspect=host.clientWidth/host.clientHeight;configureCamera();renderer.setSize(host.clientWidth,host.clientHeight,false);}).observe(host);
+async function load(){const {default:data}=await import('./models/wash-assets.js?v=20261209d');for(let side=0;side<2;side++){const group=new T.Group();group.position.set(side?1.25:-1.25,.05,0);if(side)group.scale.x=-1;scene.add(group);const d=data.find(d=>d.name==='child_hand'),g=geometry(d);g.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(d.position.length),3));g.setAttribute('pending',new T.Float32BufferAttribute(new Float32Array(d.position.length/3),1));g.setAttribute('dirt',new T.Float32BufferAttribute(new Float32Array(d.position.length/3),1));const mesh=new T.Mesh(g,makeHandMaterial(side));group.add(mesh);const count=g.attributes.position.count,effectSamples=[];for(let i=0;i<count;i+=80)effectSamples.push(i);const foam=new T.InstancedMesh(new T.SphereGeometry(1,10,8),new T.MeshPhysicalMaterial({color:0xffffff,roughness:.32,transparent:true,opacity:.94}),effectSamples.length*3);foam.frustumCulled=false;group.add(foam);const filmGeometry=g.clone();filmGeometry.setAttribute('wetness',new T.Float32BufferAttribute(new Float32Array(count),1));const film=new T.Mesh(filmGeometry,makeWaterFilmMaterial(side));film.renderOrder=1;film.raycast=()=>{};group.add(film);const required=requiredMask(g.attributes.position.array),kinds=[];for(let i=0;i<count;i++){const nz=g.attributes.normal.getZ(i);kinds.push(nz>.45?'palm':nz<-.45?'back':'gaps');}const cuff=new T.Mesh(new T.CylinderGeometry(.37,.35,.20,40),new T.MeshStandardMaterial({color:side?0xf0c59b:0xb9c9ec,roughness:.8}));cuff.position.y=-1.15;group.add(cuff);
+const h={group,mesh,film,foam,effectSamples,required,kinds,detail:d.detail||[],links:adjacency(g)};for(const field of fields)h[field]=new Float32Array(count);hands.push(h);}for(const d of data.filter(d=>d.name!=='child_hand'&&!d.name.startsWith('nail'))){const model=new T.Mesh(geometry(d),new T.MeshStandardMaterial({color:new T.Color(...d.color),metalness:d.name.includes('faucet')?.75:.15,roughness:.26}));model.name=d.name;scene.add(model);}loaded=true;reset();}
+window.spatialProbe=Object.freeze({visuals:()=>({camera:{position:camera.position.toArray(),view:state.view,tipDirection:new T.Vector3(0,1,0).applyEuler(hands[0]?.group.rotation||new T.Euler()).toArray()},hands:hands.map(h=>({material:h.mesh.material.type,foamRadiusMax:h.foamRadiusMax||0,bubbleInstances:h.foam.count,dropletInstances:0,effectAnchors:h.effectSamples.length,dirtyVertices:Array.from(h.mesh.geometry.attributes.dirt.array).filter(v=>v>.01).length,wetFilmVertices:Array.from(h.film.geometry.attributes.wetness.array).filter(v=>v>.08).length,required:h.required.reduce((a,b)=>a+b,0),pending:h.mesh.geometry.attributes.pending.array.reduce((a,b)=>a+b,0)})),faucet:{position:nozzleSource.toArray(),end:previousSpout.toArray(),visible:flexSpout.visible,nozzleVisible:flexNozzle.visible,staticVisible:!!scene.getObjectByName('faucet_arch')?.visible}}),snapshot:()=>({...state,loaded,angle,tilt,coverage:hands.map(cleanliness),stage:state.stageIndex<5?fields[state.stageIndex]:'complete',remaining:hands.map(h=>Object.fromEntries(fields.map(k=>[k,remaining(h,k).length]))),surfaceCoverage:hands.map(h=>Object.fromEntries(fields.map(k=>[k,ratio(h,k)]))),water_running:waterOn}),samples:()=>{scene.updateMatrixWorld(true);return hands.flatMap((h,side)=>{const p=h.mesh.geometry.attributes.position,n=h.mesh.geometry.attributes.normal;return Array.from({length:p.count},(_,i)=>{const pos=new T.Vector3().fromBufferAttribute(p,i),world=h.mesh.localToWorld(pos.clone()),v=world.clone().project(camera),norm=new T.Vector3().fromBufferAttribute(n,i).transformDirection(h.mesh.matrixWorld);return {side,i,required:!!h.required[i],kind:h.kinds[i],...Object.fromEntries(fields.map(k=>[k,h[k][i]])),skinColor:{r:h.mesh.geometry.attributes.color.getX(i),g:h.mesh.geometry.attributes.color.getY(i),b:h.mesh.geometry.attributes.color.getZ(i)},local:{x:pos.x,y:pos.y,z:pos.z},x:(v.x+1)/2,y:(1-v.y)/2,facing:norm.dot(camera.position.clone().sub(world).normalize())};}).filter(v=>v.required&&v.facing>.4&&v.x>0&&v.x<1&&v.y>0&&v.y<1);});},renderer:()=>({type:'WebGLRenderer',revision:T.REVISION})});
+load().catch(e=>{$('load-error').hidden=false;$('load-error').textContent=e.message;$('start').disabled=true;console.error(e);});
+function updateTarget(time){target.visible=false;const active=state.phase==='playing'&&!rotating;
+if(!active||drag){$('rotate').classList.remove('needs-turn');return;}
+if(time-guideTime>180){guideTime=time;guidePoint=guideNormal=null;scene.updateMatrixWorld(true);const key=fields[state.stageIndex];
+for(const h of hands){const p=h.mesh.geometry.attributes.position,n=h.mesh.geometry.attributes.normal;const missing=remaining(h,key);
+for(const i of missing){const world=h.mesh.localToWorld(new T.Vector3().fromBufferAttribute(p,i)),norm=new T.Vector3().fromBufferAttribute(n,i).transformDirection(h.mesh.matrixWorld);if(norm.dot(camera.position.clone().sub(world).normalize())<.35)continue;
+const projected=world.clone().project(camera);if(Math.abs(projected.x)>.97||Math.abs(projected.y)>.95)continue;const direction=world.clone().sub(camera.position).normalize();ray.set(camera.position,direction);const first=ray.intersectObjects(hands.map(h=>h.mesh),false)[0];if(!first||first.point.distanceTo(world)>.035)continue;
+guidePoint=world;guideNormal=norm;break;}if(guidePoint)break;}
+$('rotate').classList.toggle('needs-turn',!guidePoint&&hands.some(h=>remaining(h,key).length>0));
+document.querySelectorAll('[data-view]').forEach(button=>{const missing=hands.some(h=>remaining(h,key,button.dataset.view).length>0);button.classList.toggle('region-done',!missing);button.setAttribute('aria-label',button.textContent+(missing?'，还有没洗到的地方':'，这面已完成'));});}
+if(guidePoint){target.position.copy(guidePoint).addScaledVector(guideNormal,.02);target.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),guideNormal);target.scale.setScalar(1+.08*Math.sin(time*.003));target.visible=true;}}
+function flushHold(){if(!drag||drag.rotate||!drag.hit)return;const elapsed=(performance.now()-drag.lastBrush)/1000;if(elapsed>.04){applyBrush(drag.hit,Math.min(.8,elapsed*2.4));drag.lastBrush=performance.now();}}
+let previousFrame=0;function frame(time){const dt=Math.min(.25,(time-previousFrame)/1000);previousFrame=time;pendingPulse.value=time*.001;flushHold();updateTarget(time);animateWater(time,dt);renderer.render(scene,camera);requestAnimationFrame(frame);}reset();requestAnimationFrame(frame);
