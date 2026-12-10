@@ -9,3 +9,47 @@ html,body{background:#fff2d8;color:#344d80}h1{color:#385cc0}.play{background:#d8
 html,body{background:#e4eaf8}.play{border:4px solid #879bd5;box-shadow:0 6px 0 #bdc9e7,0 12px 28px #4b609326}#tools{width:max-content;max-width:100%;height:82px;padding:4px 12px;border:1px solid #c3cfea;border-radius:23px;background:#f8faff;margin:0 auto}details{color:#66779d}
 #tool-cursor{position:absolute;z-index:4;width:70px;height:70px;pointer-events:none;transform:translate(-50%,-50%) rotate(-12deg);filter:drop-shadow(0 3px 2px #493d4c50)}#tool-cursor svg{display:block;width:100%;height:100%}#tool-cursor[data-cursor-tool=towel]{transform:translate(-50%,-50%) rotate(9deg);width:76px;height:76px}
 @media(max-width:700px){#tools{width:100%;padding:4px;gap:8px}#tools button{flex:1;width:auto;min-width:0}#tool-cursor{width:56px;height:56px}#tool-cursor[data-cursor-tool=towel]{width:62px;height:62px}}
+
+/* Established reference hand artwork for the three view controls. */
+.views button[data-view]{position:relative;width:60px;height:52px;display:grid;place-items:center;padding:5px;border-radius:15px;background:#dcece4;box-shadow:0 3px 0 #a9c7b7}
+.views button[data-view][aria-pressed=true]{background:#dcece4;box-shadow:0 0 0 2px #5f9a86,0 3px 0 #a9c7b7}
+.view-hand-icon{display:block;width:42px;height:42px;object-fit:contain;pointer-events:none}
+.views button[data-view].region-done::after{position:absolute;right:-3px;top:-5px;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#d6f2df;color:#216345;font-size:12px;font-weight:700;box-shadow:0 1px 3px #31504455;content:"✓"}
+@media(max-width:700px){.views button[data-view]{width:50px;height:44px;padding:4px}.view-hand-icon{width:34px;height:34px}}
+
+/* Animated tool illustrations retained from the established hand-washing game. */
+.tool-art{position:relative;flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:#ffffff88;overflow:hidden}
+#tools button>.tool-label{position:relative;z-index:1;white-space:nowrap}
+.tool-art,.tool-art *{pointer-events:none}
+.water-animation .faucet{position:absolute;left:7px;top:7px;width:24px;height:7px;border-radius:6px;background:#6d9e98}
+.water-animation .faucet::before{content:"";position:absolute;right:0;top:0;width:7px;height:17px;border-radius:6px;background:#6d9e98}
+.water-animation .stream{position:absolute;left:25px;top:18px;width:6px;height:23px;border-radius:0 0 8px 8px;background:repeating-linear-gradient(to bottom,#6bc8ee 0 5px,#bcecff 5px 8px);animation:wash-water-stream .52s linear infinite;transform-origin:top}
+.water-animation .droplet{position:absolute;width:6px;height:8px;border-radius:55% 55% 60% 60%;background:#67c8ec;box-shadow:0 0 0 1px #ffffff88 inset;animation:wash-water-drop 1.15s ease-in infinite}
+.water-animation .drop-a{left:23px;top:14px;animation-delay:.05s}
+.water-animation .drop-b{left:30px;top:12px;animation-delay:.42s}
+.water-animation .drop-c{left:26px;top:17px;animation-delay:.77s}
+.soap-animation .soap-bar{position:absolute;left:11px;top:18px;width:25px;height:14px;border-radius:7px 9px 6px 7px;background:linear-gradient(135deg,#ffb6d4,#e992ba);box-shadow:0 3px 5px #cc719d55,inset 0 2px 1px #fff7fb;transform:rotate(-8deg);animation:wash-soap-wiggle 1.7s ease-in-out infinite}
+.soap-animation .soap-bar::after{content:"";position:absolute;left:5px;top:3px;width:9px;height:3px;border-radius:10px;background:#fff7fbcc}
+.soap-animation .bubble{position:absolute;border:1.5px solid #70cbe9;border-radius:50%;background:#d9f5ff99;box-shadow:0 0 6px #65c7ec77}
+.soap-animation .bubble-a{left:6px;top:10px;width:9px;height:9px;animation:wash-bubble-rise 1.45s ease-in-out infinite}
+.soap-animation .bubble-b{right:5px;top:8px;width:7px;height:7px;animation:wash-bubble-rise 1.45s .32s ease-in-out infinite}
+.soap-animation .bubble-c{right:9px;bottom:3px;width:6px;height:6px;animation:wash-bubble-rise 1.45s .68s ease-in-out infinite}
+.rub-animation .palm{position:absolute;top:10px;width:16px;height:24px;border-radius:9px 9px 7px 7px;background:linear-gradient(145deg,#ffd398,#f3af61);box-shadow:inset 0 1px 1px #fff0c9}
+.rub-animation .palm-left{left:6px;transform:rotate(14deg);animation:wash-rub-left 1.05s ease-in-out infinite}
+.rub-animation .palm-right{right:6px;transform:rotate(-14deg);background:linear-gradient(215deg,#ffd398,#f3af61);animation:wash-rub-right 1.05s ease-in-out infinite}
+.rub-animation .rub-bubble{position:absolute;left:19px;top:9px;width:7px;height:7px;border-radius:50%;border:1.5px solid #74cce7;background:#e8faff;animation:wash-rub-bubble 1.3s ease-out infinite}
+.rub-animation .bubble-two{left:25px;top:15px;width:5px;height:5px;animation-delay:.4s}
+.rub-animation .bubble-three{left:14px;top:16px;width:6px;height:6px;animation-delay:.75s}
+.towel-animation .cloth{position:absolute;left:8px;top:12px;width:29px;height:22px;border-radius:5px 8px 6px 5px;background:repeating-linear-gradient(90deg,#72bea8 0 5px,#a8dcca 5px 9px);box-shadow:0 3px 6px #477d6b55;transform-origin:left center;animation:wash-towel-wave 1.25s ease-in-out infinite}
+.towel-animation .cloth::before,.towel-animation .cloth::after{content:"";position:absolute;top:2px;bottom:2px;width:2px;background:#fff6;border-radius:3px}
+.towel-animation .cloth::before{left:4px}.towel-animation .cloth::after{right:4px}
+@keyframes wash-water-stream{0%{transform:scaleY(.72);opacity:.75}45%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.72);opacity:.75}}
+@keyframes wash-water-drop{0%{transform:translateY(0) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(21px) scale(1);opacity:0}}
+@keyframes wash-soap-wiggle{0%,100%{transform:translateX(-1px) rotate(-8deg)}50%{transform:translateX(2px) rotate(3deg)}}
+@keyframes wash-bubble-rise{0%,100%{transform:translateY(2px) scale(.8);opacity:.55}50%{transform:translateY(-4px) scale(1.1);opacity:1}}
+@keyframes wash-rub-left{0%,100%{transform:translateX(-2px) rotate(14deg)}50%{transform:translateX(4px) rotate(8deg)}}
+@keyframes wash-rub-right{0%,100%{transform:translateX(2px) rotate(-14deg)}50%{transform:translateX(-4px) rotate(-8deg)}}
+@keyframes wash-rub-bubble{0%{transform:translate(0,2px) scale(.4);opacity:0}35%{opacity:1}100%{transform:translate(6px,-12px) scale(1.15);opacity:0}}
+@keyframes wash-towel-wave{0%,100%{transform:rotate(-7deg) skewY(2deg)}50%{transform:rotate(8deg) skewY(-3deg)}}
+@media(max-width:700px){.tool-art{flex-basis:38px;width:38px;height:38px}.water-animation .faucet{left:5px;top:6px;width:20px}.water-animation .stream{left:21px}.water-animation .drop-a{left:19px}.water-animation .drop-b{left:25px}.water-animation .drop-c{left:22px}.soap-animation .soap-bar{left:8px}.towel-animation .cloth{left:5px;width:25px}}
+@media(prefers-reduced-motion:reduce){.water-animation .stream,.water-animation .droplet,.soap-animation .soap-bar,.soap-animation .bubble,.rub-animation .palm,.rub-animation .rub-bubble,.towel-animation .cloth{animation:none!important}}
