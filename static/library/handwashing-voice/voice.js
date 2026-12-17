@@ -1,6 +1,7 @@
 // 单通道语音播放：任何时候只响一条，新的一条会打断旧的，避免过时声音叠在一起。
 // 只依赖一个 <audio>，因此不会出现多条声音互相追赶；重播走浏览器缓存，几乎无延迟。
 export const CLIPS = [
+  'intro_walk', 'intro_reach',
   'intro_welcome', 'step_wet', 'wet_done', 'step_soap', 'soap_done',
   'step_rub', 'rub_start', 'rub_all', 'step_rinse',
   'rinse_done', 'step_dry', 'dry_one', 'complete',

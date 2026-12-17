@@ -1,0 +1,52 @@
+/* Original bathroom and lively existing tool colours are retained. */
+.play{background-image:url('assets/washroom-premium-v1.png');background-position:center;background-size:cover;border-color:#a6cbe6;box-shadow:0 5px 0 #c9ddec,0 16px 36px #627c9a20}
+.lesson-card{position:absolute;top:16px;left:18px;display:flex;flex-direction:column;gap:5px;max-width:270px;padding:13px 17px;border:1px solid #ffffffc9;border-radius:21px;background:#fffdf3ee;box-shadow:0 6px 22px #466c8b15;z-index:3;pointer-events:none}
+.lesson-eyebrow{font-size:10px;letter-spacing:2px;color:#6d8b9a}.lesson-card strong{font-size:22px;color:#315d89}.lesson-card #lesson-action{font-size:12px;color:#667f95;line-height:1.4}
+.story-mode .lesson-card{visibility:hidden}.hand-region{margin-top:148px;z-index:3}
+.views{z-index:3}.views button{box-shadow:0 3px 0 #b9d1e5,0 5px 12px #496c8e12}#tools{box-shadow:0 5px 16px #607f9c14}
+@media(max-width:700px){.lesson-card{top:10px;left:10px;padding:9px 12px;max-width:210px;gap:3px}.lesson-card strong{font-size:18px}.lesson-eyebrow{font-size:9px}.lesson-card #lesson-action{font-size:11px}.hand-region{margin-top:88px}}
+#story-child-2d{position:absolute;left:50%;bottom:12%;height:78%;aspect-ratio:420/640;max-width:82%;transform-origin:50% 100%;pointer-events:none;z-index:2;will-change:transform}
+#story-child-2d svg{display:block;width:100%;height:100%;overflow:visible}
+.story-mode .views,.story-mode .hand-region{visibility:hidden;pointer-events:none}
+#story-fade{position:absolute;inset:0;background:#f1f9ff;opacity:0;pointer-events:none;z-index:6}
+#story-caption{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:86%;padding:12px 23px;border:2px solid #a8c9ed;border-radius:22px;background:#fffffff2;color:#354e78;text-align:center;font-size:17px;line-height:1.6;z-index:7;pointer-events:none;box-shadow:0 4px 0 #9ebde137}
+#skip-intro{position:absolute;top:16px;right:16px;padding:9px 15px;background:#fff;color:#365a95;font-size:12px;z-index:8;border:1px solid #bbd0ee}
+.hand-region{position:absolute;top:16px;left:18px;padding:9px 16px;border:1px solid #b7d3f1;border-radius:24px;background:#fffffff0;color:#365a95;font-size:14px;pointer-events:none}
+#intro{background:none;backdrop-filter:none;place-items:end center;padding:0 20px 74px;pointer-events:none}
+#intro>div{padding:14px 25px 20px;border:2px solid #c0d9f4;border-radius:24px;background:#fffffff0;box-shadow:0 7px 24px #4966a41a;pointer-events:auto}
+#intro h2{font-size:24px;color:#345ea3;margin:7px 0}#intro p{margin:0;color:#536b91;font-size:14px}.welcome-tag{font-size:12px;color:#486da8;letter-spacing:2px}
+#start,#again{background:#365fcc;box-shadow:0 4px 0 #24499e}#start{font-size:19px;padding:12px 33px;margin-top:12px}
+@media(max-width:700px){#story-child-2d{bottom:16%;height:72%}#story-caption{font-size:14px;bottom:20px;padding:10px 13px}#skip-intro{top:12px;right:12px}.hand-region{top:10px;left:10px;font-size:11px;padding:6px 10px}#intro{padding:0 10px 125px}#intro>div{padding:12px 16px}#intro h2{font-size:20px}#intro p{font-size:12px}#start{font-size:17px;padding:10px 28px}.welcome-tag{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#story-child-2d{will-change:auto}}
+
+#show-demo{pointer-events:auto;align-self:flex-start;margin-top:3px;padding:6px 12px;font-size:11px;background:#e3f3ff;color:#36678d;border-radius:14px;box-shadow:none}
+#gesture-demo{position:absolute;left:20px;top:210px;width:250px;padding:15px 13px 12px;background:#fffdf5f5;border:1px solid #c9ddec;border-radius:23px;box-shadow:0 10px 32px #315a8224;z-index:9;text-align:center}
+#gesture-demo strong{font-size:17px;color:#365d82}#gesture-demo svg{display:block;width:100%;height:135px}#gesture-demo p{font-size:12px;line-height:1.6;color:#68809a;margin:0 4px}#close-demo{position:absolute;right:7px;top:5px;padding:0;width:28px;height:28px;background:#edf5fc;color:#587793;box-shadow:none}
+.demo-other,.demo-rain,.demo-soap,.demo-bubbles,.demo-towel{display:none}
+#gesture-demo[data-step="0"] .demo-rain,#gesture-demo[data-step="3"] .demo-rain{display:block;animation:demo-rain 1.4s ease-in-out infinite}
+#gesture-demo[data-step="1"] .demo-soap{display:block;animation:demo-wipe 1.7s ease-in-out infinite}
+#gesture-demo[data-step="2"] .demo-other{display:block;animation:demo-rub 1.2s ease-in-out infinite}
+#gesture-demo[data-step="1"] .demo-bubbles,#gesture-demo[data-step="2"] .demo-bubbles,#gesture-demo[data-step="3"] .demo-bubbles{display:block;opacity:.8}
+#gesture-demo[data-step="3"] .demo-bubbles{animation:demo-rinse 1.8s ease-out infinite}
+#gesture-demo[data-step="4"] .demo-towel{display:block;animation:demo-wipe 1.7s ease-in-out infinite}
+@keyframes demo-rain{0%{transform:translateY(0);opacity:.2}35%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+@keyframes demo-wipe{0%,100%{transform:translate(-13px,-5px) rotate(-5deg);transform-origin:140px 90px}50%{transform:translate(13px,8px) rotate(5deg);transform-origin:140px 90px}}
+@keyframes demo-rub{0%,100%{transform:translateX(-12px)}50%{transform:translateX(10px)}}
+@keyframes demo-rinse{0%{opacity:1}100%{opacity:0;transform:translateY(30px)}}
+@media(max-width:700px){#gesture-demo{left:12px;top:190px;width:230px}.hand-region{margin-top:115px}#show-demo{font-size:10px;padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){#gesture-demo *{animation:none!important}}
+
+.quick-actions{position:absolute;top:18px;left:18px;display:flex;gap:10px;z-index:4}
+.quick-actions #show-demo,.quick-actions #rotate{display:grid;place-items:center;width:54px;height:54px;margin:0;padding:8px;border:1px solid #ffffffc9;border-radius:18px;background:#fffffff0;box-shadow:0 4px 0 #b7d2e5,0 6px 16px #48719818;pointer-events:auto}
+.quick-actions svg{display:block;width:36px;height:36px}.quick-actions #rotate.is-turning{background:#ffe1a0;box-shadow:0 0 0 3px #ffc95a,0 4px 0 #d9b66e}
+.story-mode .quick-actions,.celebration-mode .quick-actions,.celebration-mode .views{visibility:hidden;pointer-events:none}
+#gesture-demo{top:88px}
+.celebration-mode #story-child-2d{bottom:18%;height:70%}
+.celebration-mode #finish{inset:auto 16px 16px;background:none;backdrop-filter:none;pointer-events:none;z-index:6}
+.celebration-mode #finish>div{padding:14px 25px 18px;max-width:390px;background:#fffdf3f2;border:1px solid #fff;border-radius:25px;box-shadow:0 8px 28px #446b8e20;pointer-events:auto}
+.celebration-mode #finish h2{font-size:23px;margin:4px 0 9px;color:#365b91}.celebration-mode #finish p{font-size:12px;line-height:1.5;margin:5px 0;color:#557091}.celebration-mode #again{font-size:18px;padding:10px 30px;margin-top:9px}
+@media(max-width:700px){.quick-actions{top:12px;left:12px;gap:8px}.quick-actions #show-demo,.quick-actions #rotate{width:46px;height:46px;border-radius:15px;padding:6px}.quick-actions svg{width:32px;height:32px}#gesture-demo{top:72px}.celebration-mode #story-child-2d{bottom:23%;height:65%}.celebration-mode #finish{bottom:12px}.celebration-mode #finish>div{padding:12px 18px}.celebration-mode #finish h2{font-size:20px}.celebration-mode #finish p{font-size:11px}}
+
+/* Step icons use the same vector artwork as the tools. */
+.step b svg{width:26px;height:26px;display:block}.step b{display:grid;place-items:center}
+@media(max-width:700px){.step b svg{width:22px;height:22px}}

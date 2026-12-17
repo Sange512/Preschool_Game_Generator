@@ -181,6 +181,116 @@
    "file": "audio/need_rinse.mp3",
    "text": "先冲掉泡泡，再擦干小手。",
    "seconds": 3.5
+  },
+  "view_wet_palm": {
+   "file": "audio/view_wet_palm.mp3",
+   "text": "这里是手心，用水淋湿吧。",
+   "seconds": 3.41
+  },
+  "view_wet_back": {
+   "file": "audio/view_wet_back.mp3",
+   "text": "这里是手背，用水淋湿吧。",
+   "seconds": 3.38
+  },
+  "view_wet_gaps": {
+   "file": "audio/view_wet_gaps.mp3",
+   "text": "这里是指缝，用水淋湿吧。",
+   "seconds": 3.41
+  },
+  "turn_wet": {
+   "file": "audio/turn_wet.mp3",
+   "text": "这一面打湿啦！转一转，看看别的地方吧。",
+   "seconds": 4.82
+  },
+  "view_soap_palm": {
+   "file": "audio/view_soap_palm.mp3",
+   "text": "这里是手心，抹上肥皂吧。",
+   "seconds": 3.29
+  },
+  "view_soap_back": {
+   "file": "audio/view_soap_back.mp3",
+   "text": "这里是手背，抹上肥皂吧。",
+   "seconds": 3.29
+  },
+  "view_soap_gaps": {
+   "file": "audio/view_soap_gaps.mp3",
+   "text": "这里是指缝，抹上肥皂吧。",
+   "seconds": 3.36
+  },
+  "turn_soap": {
+   "file": "audio/turn_soap.mp3",
+   "text": "这一面抹好啦！转一转，看看别的地方吧。",
+   "seconds": 4.8
+  },
+  "view_clean_palm": {
+   "file": "audio/view_clean_palm.mp3",
+   "text": "这里是手心，轻轻搓一搓吧。",
+   "seconds": 3.62
+  },
+  "view_clean_back": {
+   "file": "audio/view_clean_back.mp3",
+   "text": "这里是手背，轻轻搓一搓吧。",
+   "seconds": 3.58
+  },
+  "view_clean_gaps": {
+   "file": "audio/view_clean_gaps.mp3",
+   "text": "这里是指缝，轻轻搓一搓吧。",
+   "seconds": 3.67
+  },
+  "turn_clean": {
+   "file": "audio/turn_clean.mp3",
+   "text": "这一面搓好啦！转一转，看看别的地方吧。",
+   "seconds": 4.82
+  },
+  "view_rinsed_palm": {
+   "file": "audio/view_rinsed_palm.mp3",
+   "text": "这里是手心，用水把泡泡冲掉吧。",
+   "seconds": 3.94
+  },
+  "view_rinsed_back": {
+   "file": "audio/view_rinsed_back.mp3",
+   "text": "这里是手背，用水把泡泡冲掉吧。",
+   "seconds": 3.91
+  },
+  "view_rinsed_gaps": {
+   "file": "audio/view_rinsed_gaps.mp3",
+   "text": "这里是指缝，用水把泡泡冲掉吧。",
+   "seconds": 3.98
+  },
+  "turn_rinsed": {
+   "file": "audio/turn_rinsed.mp3",
+   "text": "这一面冲干净啦！转一转，看看别的地方吧。",
+   "seconds": 5.09
+  },
+  "view_dry_palm": {
+   "file": "audio/view_dry_palm.mp3",
+   "text": "这里是手心，用毛巾轻轻擦干吧。",
+   "seconds": 4.1
+  },
+  "view_dry_back": {
+   "file": "audio/view_dry_back.mp3",
+   "text": "这里是手背，用毛巾轻轻擦干吧。",
+   "seconds": 4.03
+  },
+  "view_dry_gaps": {
+   "file": "audio/view_dry_gaps.mp3",
+   "text": "这里是指缝，用毛巾轻轻擦干吧。",
+   "seconds": 4.2
+  },
+  "turn_dry": {
+   "file": "audio/turn_dry.mp3",
+   "text": "这一面擦干啦！转一转，看看别的地方吧。",
+   "seconds": 4.85
+  },
+  "intro_walk": {
+   "file": "audio/intro_walk.mp3",
+   "text": "你好呀，我是小沐。刚刚玩完游戏，我们一起把小手洗干净吧！",
+   "seconds": 6.94
+  },
+  "intro_reach": {
+   "file": "audio/intro_reach.mp3",
+   "text": "伸出小手，看看手心，再翻翻手背。准备好，我们开始啦！",
+   "seconds": 6.48
   }
  }
 }
