@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.js';
+import {WASHABLE_WRIST_Y} from './wash-progress.js';
 
-export const WRIST_RIG=Object.freeze({baseY:-1.15,twistStartY:-1.10,blendStartY:-.70,palmY:-.36,restPalmY:-.36,sideX:1.25});
+export const WRIST_RIG=Object.freeze({baseY:-1.15,twistStartY:-1.10,blendStartY:WASHABLE_WRIST_Y,palmY:-.36,restPalmY:-.36,sideX:1.25});
 const up=new T.Vector3(0,1,0),xAxis=new T.Vector3(1,0,0),yAxis=new T.Vector3(0,1,0);
 function bendWeight(t){t=T.MathUtils.clamp(t,0,1);const a=.15;if(t<a)return t*t/(2*a*(1-a));if(t>1-a)return 1-(1-t)*(1-t)/(2*a*(1-a));return (t-a/2)/(1-a);}
 function smooth(t){t=T.MathUtils.clamp(t,0,1);return t*t*(3-2*t);}

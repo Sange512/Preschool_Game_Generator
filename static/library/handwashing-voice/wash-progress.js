@@ -1,9 +1,12 @@
 export const COMPLETE = .85;
 export const FIELDS = ['wet', 'soap', 'clean', 'rinsed', 'dry'];
 export const TOOLS = ['water', 'soap', 'rub', 'water', 'towel'];
+// The lower twist connector belongs to the fixed forearm. Its back cannot be
+// presented to the camera; only the wrist bend and hand are washing targets.
+export const WASHABLE_WRIST_Y = -.70;
 export function requiredMask(positions) {
   const mask = new Uint8Array(positions.length / 3);
-  for (let i = 0; i < mask.length; i++) mask[i] = positions[i * 3 + 1] > -1.05 ? 1 : 0;
+  for (let i = 0; i < mask.length; i++) mask[i] = positions[i * 3 + 1] > WASHABLE_WRIST_Y ? 1 : 0;
   return mask;
 }
 export function remainingIndices(hand, field, kind = null) {
